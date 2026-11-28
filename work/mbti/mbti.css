@@ -1,0 +1,19 @@
+/* 十六型人格畫像頁（顏色只用主題變數） */
+.mb-hero{padding:56px 0 24px}.mb-hero h1{font-size:clamp(34px,4.6vw,56px);margin:10px 0 14px}
+.mb-meta{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font:12px/1.4 Consolas,monospace;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.mb-section{padding:24px 0}.mb-section h2{margin:0 0 6px}.mb-note{color:var(--muted);margin:0 0 22px;font-size:14px}
+.mb-fam{margin:0 0 30px}.mb-fam-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mb-fam-head span{font:600 12px Consolas,monospace;color:var(--blue);letter-spacing:2px}.mb-fam-head h3{margin:0;font-size:18px}.mb-fam-head p{margin:0;color:var(--muted);font-size:13px}
+.mb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mb-card{margin:0;position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.mb-card video,.mb-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--slate)}
+.mb-card figcaption{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}.mb-card figcaption b{font:700 14px Consolas,monospace;letter-spacing:1px;color:var(--ink)}.mb-card figcaption span{font-size:13px;color:var(--muted)}
+.mb-still{position:absolute;top:8px;right:8px;font:11px Consolas,monospace;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 75%,transparent);color:var(--muted)}
+.mb-cards{display:grid;gap:18px}
+.mb-prompt{white-space:pre-wrap;word-break:break-word;font:13px/1.6 Consolas,"SF Mono",monospace;background:var(--slate);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0 0;color:var(--muted)}
+.mb-prompt b{color:var(--blue);font-weight:700}.mb-params{color:var(--ink)}
+.mb-vars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px}.mb-vars figure{margin:0}
+.mb-vars img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.mb-vars figcaption{font-size:12px;color:var(--muted);margin-top:6px}
+.mb-honest{margin:10px 0 0;padding-left:18px;display:grid;gap:8px}.mb-honest li{color:var(--muted)}.mb-honest b{color:var(--ink)}
+@media(max-width:900px){.mb-vars{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.mb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mb-hero{padding:36px 0 12px}.mb-vars{grid-template-columns:repeat(3,minmax(0,1fr))}}
