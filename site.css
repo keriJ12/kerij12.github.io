@@ -339,3 +339,6 @@ section{padding:44px 0}
 /* 首頁織序預覽：手機用靜態截圖 */
 .shot-img{display:none}
 @media(max-width:1000px){.shot{min-height:0}.shot iframe{display:none}.shot-img{display:block;width:100%;height:auto}}
+
+/* Playground 第 5 張（十六型）：桌機橫向整排 */
+@media(min-width:1001px){.playground .work-card.wide{grid-column:1/-1;flex-direction:row}.playground .work-card.wide .media{aspect-ratio:auto;width:46%;min-height:300px;border-bottom:0;border-right:1px solid var(--line)}.playground .work-card.wide .body{flex:1}}
