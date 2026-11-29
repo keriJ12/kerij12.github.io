@@ -1,5 +1,5 @@
 /* Palette 05 — Midnight & seafoam. Portfolio only; demo embeds retain their own UI. */
-:root{color-scheme:dark;--bg:#111b25;--surface:#182532;--ink:#edf2f6;--muted:#adbdcc;--line:#344655;--blue:#a8d9c5;--blue-dark:#c4e9da;--blue-soft:#263d3c;--slate:#203541;--slate-2:#2c4550;--button-text:#111b25;--btn-primary-bg:rgba(237,242,246,.2);--btn-primary-hover:rgba(237,242,246,.3);--btn-primary-line:rgba(237,242,246,.42);--btn-primary-text:#f4f7fa;--shadow:0 12px 34px rgba(0,0,0,.15)}
+:root{color-scheme:dark;--bg:#111b25;--surface:#182532;--ink:#edf2f6;--muted:#adbdcc;--line:#344655;--blue:#a8d9c5;--blue-dark:#c4e9da;--blue-soft:#263d3c;--slate:#203541;--slate-2:#2c4550;--button-text:#111b25;--btn-primary-bg:rgba(237,242,246,.28);--btn-primary-hover:rgba(237,242,246,.38);--btn-primary-line:rgba(237,242,246,.42);--btn-primary-text:#f4f7fa;--shadow:0 12px 34px rgba(0,0,0,.15)}
 ::selection{background:#a8d9c5;color:#142b25}
 .site-header{background:rgba(17,27,37,.95)}
 .site-nav a:hover,.site-nav a[aria-current=page],.cs-toc a:hover{background:var(--blue-soft);color:var(--ink)}
@@ -37,3 +37,6 @@
 /* 主要按鈕：半透明白（2026-11-28 KK：白底太白，要有透明感；取代薄荷綠底） */
 .btn.primary,.site-nav .btn.primary,.playground .work-card .btn.primary{background:var(--btn-primary-bg);border-color:var(--btn-primary-line);color:var(--btn-primary-text)}
 .btn.primary:hover,.site-nav .btn.primary:hover,.playground .work-card .btn.primary:hover{background:var(--btn-primary-hover);border-color:rgba(237,242,246,.6)}
+
+/* 次要按鈕透明底，和半透明白的主要按鈕拉開差距 */
+.btn:not(.primary){background:transparent}
