@@ -108,6 +108,11 @@ footer{margin-top:34px;color:var(--ink2);font-size:12px;border-top:1px solid var
 @media (max-width:700px){ h1{font-size:24px} .chip{margin-left:0} td,th{padding:5px 7px} }
 .pf-bar{display:flex;justify-content:space-between;align-items:center;font:12px/1.4 system-ui,sans-serif;background:var(--total);color:var(--ink2);padding:8px 16px;margin:0 0 6px}.pf-bar a{color:var(--ink2);text-decoration:none}.pf-bar a:hover{text-decoration:underline}.demo-note{margin:10px 0 0;font-size:13px;color:var(--ink2)}.demo-note .linkbtn{display:inline;padding:0 2px}
 /* ---- 2026-12-29 interface pass ---- */
+.pf-r{display:flex;align-items:center;gap:14px}.lang{display:inline-flex;border:1px solid var(--ink2);border-radius:4px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);font:600 12px system-ui,sans-serif;min-width:38px;min-height:28px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lang button:focus-visible{outline-offset:-3px}
+@media (max-width:700px){.lang button{min-width:44px;min-height:40px}}
 [hidden]{display:none!important}
 body{padding-top:0}
 .pf-bar{margin:0 -20px 22px}
@@ -162,67 +167,67 @@ td.miss{color:var(--warn);font-weight:600}
 </style>
 </head>
 <body>
-<div class="pf-bar"><span>Garnbedarf-Rechner · Portfolio-Demo</span><a href="../../index.html">← Portfolio</a></div>
+<div class="pf-bar"><span data-en="Yarn Requirement Calculator · Portfolio demo">Garnbedarf-Rechner · Portfolio-Demo</span><span class="pf-r"><span class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span><a href="../../index.html" id="pfHome">← Portfolio</a></span></div>
 <div class="wrap">
 <header>
-  <h1>Garn<span class="x">·</span>Bedarf</h1>
-  <div class="sub">Kundenbestellung (PDF) → Garnberechnung &nbsp;·&nbsp; Portfolio-Demo mit fiktiven Stammdaten</div>
-  <div class="chip">Stammdaten: <b><span id="artCount"></span></b> Artikel · <b><span id="fsCount"></span></b> Dessins
-    <button class="linkbtn" onclick="document.getElementById('fsFile').click()">Artikel-Stamm / Farbstamm laden</button>
+  <h1 data-en="Yarn&lt;span class=&quot;x&quot;&gt;·&lt;/span&gt;Requirement">Garn<span class="x">·</span>Bedarf</h1>
+  <div class="sub" data-en="Customer order (PDF) → yarn calculation &amp;nbsp;·&amp;nbsp; portfolio demo with fictional master data">Kundenbestellung (PDF) → Garnberechnung &nbsp;·&nbsp; Portfolio-Demo mit fiktiven Stammdaten</div>
+  <div class="chip"><span data-en="Master data:">Stammdaten:</span> <b><span id="artCount"></span></b> <span data-en="articles ·">Artikel ·</span> <b><span id="fsCount"></span></b> <span data-en="colour codes">Dessins</span>
+    <button class="linkbtn" onclick="document.getElementById('fsFile').click()" data-en="Load article / colour master">Artikel-Stamm / Farbstamm laden</button>
     <input type="file" id="fsFile" accept=".xlsx,.xls" multiple hidden>
   </div>
 </header>
 
 <div id="drop">
-  <h2>Bestellung (PDF), Artikel-Stamm und Farbstamm hier ablegen</h2>
-  <p class="long">Die Dateiart wird automatisch erkannt. Stammdaten werden <b>zusammengeführt</b>, nicht überschrieben.</p>
-  <div class="acts"><button type="button" class="primary" id="btnDemo">Demo-Bestellung laden</button><button type="button" class="ghost" id="btnPick">Dateien auswählen</button></div>
-  <p class="demo-note"><b>Portfolio-Demo:</b> alle Stammdaten sind frei erfunden. <a class="linkbtn" href="Demo-Bestellung.pdf" download>Demo-PDF herunterladen</a></p>
+  <h2 data-en="Drop the order (PDF), article master and colour master here">Bestellung (PDF), Artikel-Stamm und Farbstamm hier ablegen</h2>
+  <p class="long" data-en="The file type is detected automatically. Master data is &lt;b>merged&lt;/b>, not overwritten.">Die Dateiart wird automatisch erkannt. Stammdaten werden <b>zusammengeführt</b>, nicht überschrieben.</p>
+  <div class="acts"><button type="button" class="primary" id="btnDemo" data-en="Load demo order">Demo-Bestellung laden</button><button type="button" class="ghost" id="btnPick" data-en="Choose files">Dateien auswählen</button></div>
+  <p class="demo-note"><span data-en="&lt;b&gt;Portfolio demo:&lt;/b&gt; all master data is fictional."><b>Portfolio-Demo:</b> alle Stammdaten sind frei erfunden.</span> <a class="linkbtn" href="Demo-Bestellung.pdf" download data-en="Download demo PDF (German)">Demo-PDF herunterladen</a></p>
   <input type="file" id="pdfFile" accept=".pdf,.xlsx,.xls" multiple hidden>
 </div>
 
 <details class="guide">
   <summary>中文說明 · English guide</summary>
   <div class="cols">
-    <div lang="zh-Hant"><p>把客戶訂單 PDF 換算成每支紗要買幾公斤。按「Demo-Bestellung laden」載入虛構訂單，或把自己的 PDF 和 Excel 主檔拖進來。</p>
-      <p><b>Positionen</b> 每個訂單位置的件數與用紗，<b>Garnsummen</b> 每支紗的總公斤，<b>Kontrolle</b> 需要確認的問題。</p>
+    <div lang="zh-Hant"><p>把客戶訂單 PDF 換算成每支紗要買幾公斤。按「<span data-en="Load demo order">Demo-Bestellung laden</span>」載入虛構訂單，或把自己的 PDF 和 Excel 主檔拖進來。</p>
+      <p><b data-en="Order lines">Positionen</b> 每個訂單位置的件數與用紗，<b data-en="Yarn totals">Garnsummen</b> 每支紗的總公斤，<b data-en="Checks">Kontrolle</b> 需要確認的問題。</p>
       <p>Kette 經紗 · Schuß 緯紗 · Dessin／Farbe 色號 · Stk 件數 · Stk.L. 每件長度 · Gew./Stk. 每件重量 · Artikel-Stamm 品項主檔 · Farbstamm 色號主檔</p>
       <p>有幾支紗只看品項主檔；缺的係數和紗線不會自動補。</p></div>
-    <div lang="en"><p>Turns a customer order PDF into the kilograms needed of each yarn. Press “Demo-Bestellung laden” for a fictional order, or drop your own PDF and Excel master files.</p>
-      <p><b>Positionen</b> pieces and yarn per order line, <b>Garnsummen</b> total kilograms per yarn, <b>Kontrolle</b> points to check.</p>
-      <p>Kette warp · Schuß weft · Dessin/Farbe colour code · Stk pieces · Stk.L. length per piece · Gew./Stk. weight per piece · Artikel-Stamm article master · Farbstamm colour master</p>
+    <div lang="en"><p>Turns a customer order PDF into the kilograms needed of each yarn. Press “<span data-en="Load demo order">Demo-Bestellung laden</span>” for a fictional order, or drop your own PDF and Excel master files.</p>
+      <p><b data-en="Order lines">Positionen</b> pieces and yarn per order line, <b data-en="Yarn totals">Garnsummen</b> total kilograms per yarn, <b data-en="Checks">Kontrolle</b> points to check.</p>
+      <p><span data-en="German terms in the customer’s files:"></span> Kette warp · Schuß weft · Dessin/Farbe colour code · Stk pieces · Stk.L. length per piece · Gew./Stk. weight per piece · Artikel-Stamm article master · Farbstamm colour master</p>
       <p>Only the article master decides how many yarns there are; missing factors and yarns are never filled in.</p></div>
   </div>
 </details>
 
 <div class="controls">
-  <label>Interne Auftrag-Nr.: <input type="text" id="auftrag" placeholder="z. B. 176"></label>
-  <label title="Stk = bestellte Meter ÷ Stk.L. — wird je Artikel aus dem Artikel-Stamm gelesen; dieser Wert gilt nur, wenn im Stamm keiner steht.">Stk.L. (Vorgabe): <input type="text" id="divisor" style="width:60px"></label>
+  <label><span data-en="Internal order no.:">Interne Auftrag-Nr.:</span> <input type="text" id="auftrag" placeholder="z. B. 176"></label>
+  <label id="divLabel" title="Stk = bestellte Meter ÷ Stk.L. — wird je Artikel aus dem Artikel-Stamm gelesen; dieser Wert gilt nur, wenn im Stamm keiner steht."><span data-en="Piece length, default (m):">Stk.L. (Vorgabe):</span> <input type="text" id="divisor" style="width:60px"></label>
   <span class="hint" id="status"></span>
 </div>
 
 <div id="err"></div>
 
-<div id="stamp"><div class="seal"><b id="sealPos"></b><span>Positionen</span></div>
+<div id="stamp"><div class="seal"><b id="sealPos"></b><span data-en="Lines">Positionen</span></div>
   <div class="info"><div id="stampLine1"></div><div class="row2" id="stampLine2"></div></div>
-  <button type="button" class="ghost" id="toKtrl">Kontrolle öffnen</button>
+  <button type="button" class="ghost" id="toKtrl" data-en="Open checks">Kontrolle öffnen</button>
 </div>
 
 <div class="tabs" id="tabs" role="tablist">
-  <button class="tab act" role="tab" aria-selected="true" data-p="pPos">Positionen <span class="n" id="nPos"></span></button>
-  <button class="tab" role="tab" aria-selected="false" data-p="pGarn">Garnsummen <span class="n" id="nGarn"></span></button>
-  <button class="tab" role="tab" aria-selected="false" data-p="pKtrl">Kontrolle <span class="n" id="nKtrl"></span></button>
+  <button class="tab act" role="tab" aria-selected="true" data-p="pPos"><span data-en="Order lines">Positionen</span> <span class="n" id="nPos"></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="pGarn"><span data-en="Yarn totals">Garnsummen</span> <span class="n" id="nGarn"></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="pKtrl"><span data-en="Checks">Kontrolle</span> <span class="n" id="nKtrl"></span></button>
 </div>
 <div class="pane act" id="pPos" role="tabpanel" tabindex="0"></div>
 <div class="pane" id="pGarn" role="tabpanel" tabindex="0"></div>
 <div class="pane" id="pKtrl" role="tabpanel" tabindex="0"></div>
 
 <div id="exportBar">
-  <button class="primary" id="btnXlsx">Als Excel exportieren (.xlsx)</button>
-  <span class="hint">4 Blätter: Positionen · Garnsummen · Kontrolle · Stammdaten</span>
+  <button class="primary" id="btnXlsx" data-en="Export to Excel (.xlsx)">Als Excel exportieren (.xlsx)</button>
+  <span class="hint" data-en="4 sheets: Order lines · Yarn totals · Checks · Master data">4 Blätter: Positionen · Garnsummen · Kontrolle · Stammdaten</span>
 </div>
 
-<footer>Stk = bestellte Meter ÷ Stk.L. · kg = Gew./Stk. × Stk — beides artikelgenau aus dem Artikel-Stamm.<br>
+<footer data-en="Pieces = metres ordered ÷ piece length · kg = weight per piece × pieces. Both come from the article master, per article.&lt;br>A yarn is only counted if the article master has a filled material row for it (warp A/B, weft H/J). Missing values are never filled in.">Stk = bestellte Meter ÷ Stk.L. · kg = Gew./Stk. × Stk — beides artikelgenau aus dem Artikel-Stamm.<br>
 Ein Garn entsteht nur, wenn der Artikel-Stamm dafür eine belegte Materialzeile hat (Kettmaterial A/B, Schussmat. H/J). Fehlende Werte werden nie ergänzt.</footer>
 </div>
 
@@ -248,8 +253,14 @@ for (const k in SEED.farbstamm) { FSM[k] = SEED.farbstamm[k]; SRCQ[k] = 'eingebe
 for (const k in SEED.colorMaster) { FSM[k] = SEED.colorMaster[k]; SRCQ[k] = 'manuelle Berechnung (Demo)'; }
 
 const $ = id => document.getElementById(id);
+/* Oberflächensprache: Deutsch (Standard) oder Englisch. Betrifft nur Texte und Zahlenformat,
+   nie das Einlesen der Dateien oder die Berechnung. */
+let LANG = /[?&]lang=en\b/.test(location.search) ? 'en' : 'de';
+const L = (de, en) => LANG === 'en' ? en : de;
+const srcT = q => LANG !== 'en' || !q ? q : ({ 'eingebettet': 'built-in', 'Demo-Stammdaten': 'demo master data', 'Farbstamm': 'colour master', 'manuelle Berechnung (Demo)': 'manual calculation (demo)' }[q] || q);
+const seiteT = v => LANG === 'en' ? ({ LI: 'left', RE: 'right' }[v] || '') : (v || '');
 const deN = (v, d = 2) => (v == null || isNaN(v)) ? '—'
-  : v.toLocaleString('de-AT', { minimumFractionDigits: d, maximumFractionDigits: d });
+  : v.toLocaleString(L('de-AT', 'en-GB'), { minimumFractionDigits: d, maximumFractionDigits: d });
 
 function refreshChip() {
   $('artCount').textContent = Object.keys(ARTM).length;
@@ -409,12 +420,12 @@ function parseFarbstammWB(wb) {
 async function loadMaster(f) {
   const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
   const typ = sniffWB(wb);
-  if (!typ) throw new Error(f.name + ': weder Artikel-Stamm noch Farbstamm erkennbar.');
+  if (!typ) throw new Error(f.name + L(': weder Artikel-Stamm noch Farbstamm erkennbar.', ': not recognised as an article or colour master.'));
 
   if (typ === 'artikel') {
     const neu = parseArtikelStammWB(wb);
     const n = Object.keys(neu).length;
-    if (!n) throw new Error(f.name + ': Artikel-Stamm erkannt, aber keine Gew./Stk.-Werte gefunden.');
+    if (!n) throw new Error(f.name + L(': Artikel-Stamm erkannt, aber keine Gew./Stk.-Werte gefunden.', ': article master recognised, but no weights per piece (Gew./Stk.) found.'));
     for (const a in neu) {
       const alt = ARTM[a];
       if (alt) {
@@ -432,7 +443,7 @@ async function loadMaster(f) {
 
   const neu = parseFarbstammWB(wb);
   const n = Object.keys(neu).length;
-  if (!n) throw new Error(f.name + ': Farbstamm erkannt, aber keine Dessin-Blöcke gefunden.');
+  if (!n) throw new Error(f.name + L(': Farbstamm erkannt, aber keine Dessin-Blöcke gefunden.', ': colour master recognised, but no Dessin blocks found.'));
   for (const k in neu) { FSM[k] = neu[k]; SRCQ[k] = f.name; }
   refreshChip();
   return { typ: 'Farbstamm', n, gesamt: Object.keys(FSM).length };
@@ -560,21 +571,26 @@ function compute(positions) {
       // Farbstamm nennt ein Garn, für das der Artikel-Stamm keinen Faktor hat
       if (y[1] && !am.kB) issues.push({
         pos: pid, best: p.best, art: artVar, farbe: p.farbe || '—', typ: 'i',
-        txt: 'Farbstamm nennt Kette B (' + y[1] + '), im Artikel-Stamm hat ' + p.artikel +
-          ' aber keine Zeile "Kettmaterial B". Nicht mitgerechnet — bitte prüfen.'
+        txt: L('Farbstamm nennt Kette B (' + y[1] + '), im Artikel-Stamm hat ' + p.artikel +
+          ' aber keine Zeile "Kettmaterial B". Nicht mitgerechnet — bitte prüfen.',
+          'The colour master names a second warp yarn (' + y[1] + '), but ' + p.artikel +
+          ' has no "Kettmaterial B" row in the article master. Not counted, please check.')
       });
       if (y[3] && !am.sJ) issues.push({
         pos: pid, best: p.best, art: artVar, farbe: p.farbe || '—', typ: 'i',
-        txt: 'Farbstamm nennt Schuß J (' + y[3] + '), im Artikel-Stamm hat ' + p.artikel +
-          ' aber keine Zeile "Schussmat. J". Nicht mitgerechnet — bitte prüfen.'
+        txt: L('Farbstamm nennt Schuß J (' + y[3] + '), im Artikel-Stamm hat ' + p.artikel +
+          ' aber keine Zeile "Schussmat. J". Nicht mitgerechnet — bitte prüfen.',
+          'The colour master names a second weft yarn (' + y[3] + '), but ' + p.artikel +
+          ' has no "Schussmat. J" row in the article master. Not counted, please check.')
       });
     } else {
       const fehlt = [];
-      if (!am) fehlt.push('Gew./Stk. — Artikel ' + p.artikel + ' nicht im Artikel-Stamm');
-      if (!p.farbe) fehlt.push('kein Farbcode in der Bestellung — beim Kunden nachfragen');
-      else if (!res) fehlt.push('Dessin ' + p.farbe + ' nicht im Farbstamm von ' + p.artikel);
-      else if (res.fremd) fehlt.push('Dessin ' + p.farbe + ' gibt es nur bei ' +
-        [...new Set(res.fremd)].join(', ') + ' — nicht bei ' + p.artikel + '. Nicht übernommen.');
+      if (!am) fehlt.push(L('Gew./Stk. — Artikel ' + p.artikel + ' nicht im Artikel-Stamm', 'Weight per piece: article ' + p.artikel + ' is not in the article master'));
+      if (!p.farbe) fehlt.push(L('kein Farbcode in der Bestellung — beim Kunden nachfragen', 'No colour code in the order, ask the customer'));
+      else if (!res) fehlt.push(L('Dessin ' + p.farbe + ' nicht im Farbstamm von ' + p.artikel, 'Colour code ' + p.farbe + ' is not in the colour master for ' + p.artikel));
+      else if (res.fremd) fehlt.push(L('Dessin ' + p.farbe + ' gibt es nur bei ' +
+        [...new Set(res.fremd)].join(', ') + ' — nicht bei ' + p.artikel + '. Nicht übernommen.',
+        'Colour code ' + p.farbe + ' only exists for ' + [...new Set(res.fremd)].join(', ') + ', not for ' + p.artikel + '. Not used.'));
       issues.push({
         pos: p.posId || p.pos, best: p.best, art: artVar,
         farbe: p.farbe || '—', txt: fehlt.join(' · '), typ: 'e'
@@ -582,19 +598,21 @@ function compute(positions) {
     }
     if (p.menge < 1) issues.push({
       pos: p.posId || p.pos, best: p.best, art: artVar, farbe: p.farbe || '—',
-      txt: 'Kleinstmenge ' + deN(p.menge) + ' m — Platzhalterzeile? Vor Produktion klären', typ: 'i'
+      txt: L('Kleinstmenge ' + deN(p.menge) + ' m — Platzhalterzeile? Vor Produktion klären', 'Very small quantity, ' + deN(p.menge) + ' m. Placeholder line? Clarify before production'), typ: 'i'
     });
     if (p.hinweis) issues.push({
       pos: p.posId || p.pos, best: p.best, art: artVar, farbe: p.farbe || '—',
-      txt: p.hinweis.slice(0, 140), typ: 'i'
+      txt: L('', 'Note in the order: ') + p.hinweis.slice(0, 140), typ: 'i'
     });
     rows.push(r);
   }
   for (const k of KONFLIKTE) issues.unshift({
     pos: '—', best: '', art: k.art, farbe: '—', typ: 'i',
-    txt: (k.feld === 'div' ? 'Stk.L.' : 'Faktor ' + k.feld) + ': Datei sagt ' + deN(k.neu, 3) +
+    txt: L((k.feld === 'div' ? 'Stk.L.' : 'Faktor ' + k.feld) + ': Datei sagt ' + deN(k.neu, 3) +
       ', bisher ' + deN(k.alt, 3) + ' (' + (k.altQ || 'eingebettet') +
-      '). Gerechnet wird mit dem Wert aus der Datei — bitte prüfen.'
+      '). Gerechnet wird mit dem Wert aus der Datei — bitte prüfen.',
+      ({ div: 'Piece length', kA: 'Warp A weight', kB: 'Warp B weight', sH: 'Weft H weight', sJ: 'Weft J weight' })[k.feld] + ': the file says ' + deN(k.neu, 3) +
+      ', previously ' + deN(k.alt, 3) + ' (' + srcT(k.altQ || 'eingebettet') + '). Calculated with the value from the file, please check.')
   });
   return { rows, issues, sums };
 }
@@ -666,25 +684,27 @@ function render(poList, calc, auftragLabel) {
   $('sealPos').textContent = totalPos;
   $('stampLine1').innerHTML = checks.map(c =>
     '<b>' + (c.po.bestellung || c.po.fileName || '?') + '</b>: ' + c.po.positions.length +
-    ' Pos · ' + deN(c.sum) + ' m ' +
-    (c.ok ? '✓' : '<b style="color:var(--warn)">≠ Gesamtmenge ' +
+    L(' Pos · ', ' lines · ') + deN(c.sum) + ' m ' +
+    (c.ok ? '✓' : '<b style="color:var(--warn)">≠ ' + L('Gesamtmenge ', 'order total ') +
       (c.po.gesamt === null ? '?' : deN(c.po.gesamt)) + ' !</b>')
-  ).join(' &nbsp;·&nbsp; ') + (poList.length > 1 ? ' &nbsp;—&nbsp; zusammen <b>' + deN(totalM) + ' m</b>' : '');
-  $('stampLine2').textContent = [auftragLabel ? 'Auftrag ' + auftragLabel : '',
-    doppelt ? 'Bestellung doppelt geladen' : '',
-    offen ? offen + (offen === 1 ? ' Position' : ' Positionen') + ' ohne Stammdaten, nicht mitgerechnet' : 'alle Positionen aufgelöst'
+  ).join(' &nbsp;·&nbsp; ') + (poList.length > 1 ? ' &nbsp;—&nbsp; ' + L('zusammen', 'together') + ' <b>' + deN(totalM) + ' m</b>' : '');
+  $('stampLine2').textContent = [auftragLabel ? L('Auftrag ', 'Internal order ') + auftragLabel : '',
+    doppelt ? L('Bestellung doppelt geladen', 'Same order loaded twice') : '',
+    offen ? offen + L((offen === 1 ? ' Position' : ' Positionen') + ' ohne Stammdaten, nicht mitgerechnet', (offen === 1 ? ' line' : ' lines') + ' without master data, not counted') : L('alle Positionen aufgelöst', 'all lines matched')
   ].filter(Boolean).join(' · ');
   $('toKtrl').hidden = !calc.issues.length;
   $('drop').classList.add('small');
 
   /* Positionen */
-  let h = '<table><thead><tr><th>Pos</th><th>Artikel</th><th>Seite</th><th>Farbe</th><th>Farbname (Kunde)</th>' +
-    '<th class="num">Meter</th><th class="num">Stk.L.</th><th class="num">Stk</th>' +
-    '<th class="gK">Kette Garn-1</th><th class="gK num">kg</th><th class="gK">Kette Garn-2</th><th class="gK num">kg</th>' +
-    '<th class="gS">Schuß Garn-1</th><th class="gS num">kg</th><th class="gS">Schuß Garn-2</th><th class="gS num">kg</th>' +
-    '<th class="num">Summe kg</th></tr></thead><tbody>';
+  let h = '<table><thead><tr><th>' + L('Pos</th><th>Artikel</th><th>Seite</th><th>Farbe</th><th>Farbname (Kunde)</th>' +
+    '<th class="num">Meter</th><th class="num">Stk.L.</th><th class="num">Stk',
+    'Line</th><th>Article</th><th>Side</th><th>Colour</th><th>Colour name</th>' +
+    '<th class="num">Metres</th><th class="num">m/pc</th><th class="num">Pieces') + '</th>' +
+    [L('Kette Garn-1', 'Warp yarn 1'), L('Kette Garn-2', 'Warp yarn 2'), L('Schuß Garn-1', 'Weft yarn 1'), L('Schuß Garn-2', 'Weft yarn 2')]
+      .map((t, i) => { const g = i < 2 ? 'gK' : 'gS'; return '<th class="' + g + '">' + t + '</th><th class="' + g + ' num">kg</th>'; }).join('') +
+    '<th class="num">' + L('Summe kg', 'Total kg') + '</th></tr></thead><tbody>';
   let curArt = null, gM = 0, gKg = 0, totKg = 0;
-  const grpSum = () => '<tr class="sum"><td></td><td>Summe ' + curArt +
+  const grpSum = () => '<tr class="sum"><td></td><td>' + L('Summe ', 'Subtotal ') + curArt +
     '</td><td colspan=3></td><td class="num">' + deN(gM) + '</td><td colspan=10></td><td class="num">' + deN(gKg, 1) + ' kg</td></tr>';
   for (const r of calc.rows) {
     if (curArt !== null && r.artikel !== curArt) { h += grpSum(); gM = 0; gKg = 0; }
@@ -695,28 +715,28 @@ function render(poList, calc, auftragLabel) {
     const kg = i => y[i] ? deN(y[i].kg, 2) : '—';
     const rowKg = (r.yarns || []).reduce((a, b) => a + b.kg, 0); gKg += rowKg; totKg += rowKg;
     h += '<tr' + (r.ok ? '' : ' class="flag"') + '><td class="yarn">' + (r.posId || r.pos) + '</td>' +
-      '<td>' + r.artikel + '</td><td>' + (r.seite || '') + '</td>' +
-      '<td class="yarn"' + (r.ok ? ' title="Quelle: ' + r.src + '"' : '') + '>' + (r.farbe || '—') + '</td><td>' + r.farbName + '</td>' +
+      '<td>' + r.artikel + '</td><td>' + seiteT(r.seite) + '</td>' +
+      '<td class="yarn"' + (r.ok ? ' title="' + L('Quelle: ', 'Source: ') + srcT(r.src) + '"' : '') + '>' + (r.farbe || '—') + '</td><td>' + r.farbName + '</td>' +
       '<td class="num">' + deN(r.menge) + '</td>' +
       (r.ok
-        ? '<td class="num">' + r.div + (ARTM[r.artikel].div ? '' : '<b title="Kein Stk.L. im Artikel-Stamm — Vorgabe verwendet">*</b>') + '</td>' +
+        ? '<td class="num">' + r.div + (ARTM[r.artikel].div ? '' : '<b title="' + L('Kein Stk.L. im Artikel-Stamm — Vorgabe verwendet', 'No piece length in the article master, default used') + '">*</b>') + '</td>' +
           '<td class="num">' + deN(r.stk, 2) + '</td>' +
           [0, 1, 2, 3].map(i => { const g = i < 2 ? 'gK' : 'gS'; return '<td class="' + g + '">' + cell(i) + '</td><td class="' + g + ' num">' + kg(i) + '</td>'; }).join('') +
           '<td class="num"><b>' + deN(rowKg, 2) + '</b></td>'
-        : '<td colspan="11" class="miss">Stammdaten fehlen — nicht mitgerechnet, siehe Kontrolle</td>') + '</tr>';
+        : '<td colspan="11" class="miss">' + L('Stammdaten fehlen — nicht mitgerechnet, siehe Kontrolle', 'Master data missing, not counted. See Checks') + '</td>') + '</tr>';
   }
   h += grpSum();
-  h += '<tr class="total"><td></td><td>GESAMT</td><td colspan=3></td><td class="num">' + deN(totalM) +
+  h += '<tr class="total"><td></td><td>' + L('GESAMT', 'TOTAL') + '</td><td colspan=3></td><td class="num">' + deN(totalM) +
     ' m</td><td colspan=10></td><td class="num">' + deN(totKg, 1) + ' kg</td></tr>';
   $('pPos').innerHTML = h + '</tbody></table>' +
-    (calc.rows.some(r => r.ok && !ARTM[r.artikel].div) ? '<p class="hint" style="padding:0 10px">* Kein Stk.L. im Artikel-Stamm: gerechnet mit der Vorgabe ' + DIVSTD + '.</p>' : '');
+    (calc.rows.some(r => r.ok && !ARTM[r.artikel].div) ? '<p class="hint" style="padding:0 10px">' + L('* Kein Stk.L. im Artikel-Stamm: gerechnet mit der Vorgabe ', '* No piece length in the article master: calculated with the default of ') + DIVSTD + '.</p>' : '');
 
   /* Garnsummen */
   const entries = garnRows(calc.sums);
   const max = entries.reduce((a, e) => Math.max(a, e.t), 1);
-  let g = '<table><thead><tr><th>Garn-Nr.</th><th></th><th class="gK num">Kette kg</th>' +
-    '<th class="gS num">Schuß kg</th><th class="num">Total kg</th>' +
-    '<th class="gK">Pos Kette</th><th class="gS">Pos Schuß</th></tr></thead><tbody>';
+  let g = '<table><thead><tr><th>' + L('Garn-Nr.', 'Yarn no.') + '</th><th></th><th class="gK num">' + L('Kette', 'Warp') + ' kg</th>' +
+    '<th class="gS num">' + L('Schuß', 'Weft') + ' kg</th><th class="num">Total kg</th>' +
+    '<th class="gK">' + L('Pos Kette', 'Lines, warp') + '</th><th class="gS">' + L('Pos Schuß', 'Lines, weft') + '</th></tr></thead><tbody>';
   let tK = 0, tS = 0;
   for (const e of entries) {
     tK += e.K; tS += e.S;
@@ -725,20 +745,20 @@ function render(poList, calc, auftragLabel) {
       '</td><td class="gS num">' + (e.S ? deN(e.S, 1) : '—') + '</td><td class="num"><b>' + deN(e.t, 1) + '</b></td>' +
       '<td class="gK src">' + (e.posK || '—') + '</td><td class="gS src">' + (e.posS || '—') + '</td></tr>';
   }
-  g += '<tr class="total"><td>SUMME</td><td>' + entries.length + ' Garne</td><td class="num">' + deN(tK, 1) +
+  g += '<tr class="total"><td>' + L('SUMME', 'TOTAL') + '</td><td>' + entries.length + L(' Garne', ' yarns') + '</td><td class="num">' + deN(tK, 1) +
     '</td><td class="num">' + deN(tS, 1) + '</td><td class="num">' + deN(tK + tS, 1) + ' kg</td><td colspan=2></td></tr>';
   $('pGarn').innerHTML = g + '</tbody></table>';
 
   /* Kontrolle */
   let k;
   if (calc.issues.length) {
-    k = '<table><thead><tr><th>Pos</th><th>Artikel</th><th>Farbe</th><th>Hinweis</th></tr></thead><tbody>';
+    k = '<table><thead><tr>' + L('<th>Pos</th><th>Artikel</th><th>Farbe</th><th>Hinweis</th>', '<th>Line</th><th>Article</th><th>Colour</th><th>Note</th>') + '</tr></thead><tbody>';
     for (const i of calc.issues)
       k += '<tr' + (i.typ === 'e' ? ' class="flag"' : '') + '><td class="yarn">' + i.pos + '</td><td>' + i.art +
         '</td><td class="yarn">' + i.farbe + '</td><td><span class="kbadge ' + i.typ + '">' +
-        (i.typ === 'e' ? 'FEHLT' : 'PRÜFEN') + '</span>' + i.txt + '</td></tr>';
+        (i.typ === 'e' ? L('FEHLT', 'MISSING') : L('PRÜFEN', 'CHECK')) + '</span>' + i.txt + '</td></tr>';
     k += '</tbody></table>';
-  } else k = '<p class="hint" style="padding:14px">Keine offenen Punkte — alle Positionen aufgelöst.</p>';
+  } else k = '<p class="hint" style="padding:14px">' + L('Keine offenen Punkte — alle Positionen aufgelöst.', 'Nothing open, all lines matched.') + '</p>';
   $('pKtrl').innerHTML = k;
 
   $('nPos').textContent = totalPos;
@@ -759,12 +779,14 @@ async function exportXlsx() {
   const thin = { style: 'thin', color: { argb: C.line } };
   const wb = new ExcelJS.Workbook();
 
-  const ws = wb.addWorksheet('Positionen', {
+  const ws = wb.addWorksheet(L('Positionen', 'Order lines'), {
     views: [{ state: 'frozen', ySplit: 1 }],
     pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '1:1' }
   });
-  const HDR = ['Pos', 'Bestellung', 'Auftrag', 'Artikel', 'Seite', 'Farbe', 'Farbname', 'bestellt m', 'Stk.L.', 'Stk',
-    'Kette Garn-1', 'KG', 'Kette Garn-2', 'KG', 'Schuß Garn-1', 'KG', 'Schuß Garn-2', 'KG', 'Quelle', 'Hinweis'];
+  const HDR = L(['Pos', 'Bestellung', 'Auftrag', 'Artikel', 'Seite', 'Farbe', 'Farbname', 'bestellt m', 'Stk.L.', 'Stk',
+    'Kette Garn-1', 'KG', 'Kette Garn-2', 'KG', 'Schuß Garn-1', 'KG', 'Schuß Garn-2', 'KG', 'Quelle', 'Hinweis'],
+    ['Line', 'Order', 'Internal order', 'Article', 'Side', 'Colour', 'Colour name', 'Metres', 'm/pc', 'Pieces',
+    'Warp yarn 1', 'KG', 'Warp yarn 2', 'KG', 'Weft yarn 1', 'KG', 'Weft yarn 2', 'KG', 'Source', 'Note']);
   ws.columns = [11, 12, 10, 22, 6, 9, 16, 10, 7, 7, 11, 8, 11, 8, 11, 8, 11, 8, 24, 30].map(w => ({ width: w }));
   const hr = ws.addRow(HDR);
   hr.eachCell(c => {
@@ -777,7 +799,7 @@ async function exportXlsx() {
   const KCOLS = [11, 12, 13, 14], SCOLS = [15, 16, 17, 18];
   let curArt = null, gM = 0, gKg = 0, totM = 0, totKg = 0;
   const addSumme = () => {
-    const r = ws.addRow(['', '', '', 'Summe ' + curArt, '', '', '', gM, '', '', '', '', '', '', '', '', '', gKg, '', '']);
+    const r = ws.addRow(['', '', '', L('Summe ', 'Subtotal ') + curArt, '', '', '', gM, '', '', '', '', '', '', '', '', '', gKg, '', '']);
     r.font = { name: 'Arial', bold: true };
     r.getCell(8).numFmt = numF; r.getCell(18).numFmt = '#,##0.0 "kg"';
     r.eachCell({ includeEmpty: true }, c => {
@@ -800,11 +822,11 @@ async function exportXlsx() {
     const kg = (r0.yarns || []).reduce((a, b) => a + b.kg, 0);
     gM += r0.menge; totM += r0.menge; gKg += kg; totKg += kg;
     const row = ws.addRow([r0.posId || r0.pos, r0.best || '', auftragLabel || r0.auftrag || '',
-      r0.artRoh || r0.artikel, r0.seite || '', r0.farbe || '', r0.farbName,
+      r0.artRoh || r0.artikel, seiteT(r0.seite), r0.farbe || '', r0.farbName,
       r0.menge, r0.ok ? r0.div : '', r0.ok ? +r0.stk.toFixed(2) : '',
       y[0] ? y[0].n : '', y[0] ? +y[0].kg.toFixed(2) : '', y[1] ? y[1].n : '', y[1] ? +y[1].kg.toFixed(2) : '',
       y[2] ? y[2].n : '', y[2] ? +y[2].kg.toFixed(2) : '', y[3] ? y[3].n : '', y[3] ? +y[3].kg.toFixed(2) : '',
-      r0.ok ? r0.src : 'STAMMDATEN FEHLEN', r0.hinweis || '']);
+      r0.ok ? srcT(r0.src) : L('STAMMDATEN FEHLEN', 'MASTER DATA MISSING'), r0.hinweis || '']);
     row.font = { name: 'Arial', size: 10 };
     row.getCell(8).numFmt = numF; row.getCell(10).numFmt = numF;
     for (const c of KCOLS) {
@@ -823,17 +845,17 @@ async function exportXlsx() {
     row.getCell(20).font = { name: 'Arial', size: 8, color: { argb: 'FF5C4A3A' } };
   }
   addSumme();
-  const tot = ws.addRow(['', '', '', 'GESAMT', '', '', '', totM, '', '', '', '', '', '', '', '', '', totKg, '', '']);
+  const tot = ws.addRow(['', '', '', L('GESAMT', 'TOTAL'), '', '', '', totM, '', '', '', '', '', '', '', '', '', totKg, '', '']);
   tot.font = { name: 'Arial', bold: true, size: 11 };
   tot.getCell(8).numFmt = '#,##0.00 "m"'; tot.getCell(18).numFmt = '#,##0.0 "kg"';
   tot.eachCell({ includeEmpty: true }, c => { if (c.col <= 20) c.border = { top: { style: 'double', color: { argb: C.ink } } }; });
 
-  const ws2 = wb.addWorksheet('Garnsummen', {
+  const ws2 = wb.addWorksheet(L('Garnsummen', 'Yarn totals'), {
     views: [{ state: 'frozen', ySplit: 1 }],
     pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '1:1' }
   });
   ws2.columns = [{ width: 12 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 40 }, { width: 40 }];
-  const h2 = ws2.addRow(['Garn-Nr', 'Kette KG', 'Schuß KG', 'TOTAL KG', 'Pos (Kette)', 'Pos (Schuß)']);
+  const h2 = ws2.addRow(L(['Garn-Nr', 'Kette KG', 'Schuß KG', 'TOTAL KG', 'Pos (Kette)', 'Pos (Schuß)'], ['Yarn no.', 'Warp KG', 'Weft KG', 'TOTAL KG', 'Lines (warp)', 'Lines (weft)']));
   h2.eachCell(c => {
     c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.ink } };
     c.font = { name: 'Arial', bold: true, color: { argb: C.paper }, size: 9 };
@@ -858,16 +880,16 @@ async function exportXlsx() {
     });
     r.eachCell({ includeEmpty: true }, c => { if (c.col <= 6) c.border = { bottom: thin }; });
   }
-  const t2 = ws2.addRow(['SUMME', +tK.toFixed(2), +tS.toFixed(2), +(tK + tS).toFixed(2),
-    entries.length + ' Garne', '']);
+  const t2 = ws2.addRow([L('SUMME', 'TOTAL'), +tK.toFixed(2), +tS.toFixed(2), +(tK + tS).toFixed(2),
+    entries.length + L(' Garne', ' yarns'), '']);
   t2.font = { name: 'Arial', bold: true };
   [2, 3, 4].forEach(c => t2.getCell(c).numFmt = '#,##0.0 "kg"');
   t2.eachCell({ includeEmpty: true }, c => { if (c.col <= 6) c.border = { top: { style: 'double', color: { argb: C.ink } } }; });
   ws2.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: 6 } };
 
-  const ws3 = wb.addWorksheet('Kontrolle', { pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
+  const ws3 = wb.addWorksheet(L('Kontrolle', 'Checks'), { pageSetup: { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 } });
   ws3.columns = [{ width: 11 }, { width: 12 }, { width: 22 }, { width: 9 }, { width: 95 }];
-  const h3 = ws3.addRow(['Pos', 'Bestellung', 'Artikel', 'Farbe', 'Hinweis']);
+  const h3 = ws3.addRow(L(['Pos', 'Bestellung', 'Artikel', 'Farbe', 'Hinweis'], ['Line', 'Order', 'Article', 'Colour', 'Note']));
   h3.eachCell(c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.ink } }; c.font = { name: 'Arial', bold: true, color: { argb: C.paper }, size: 9 }; });
   for (const i of calc.issues) {
     const r = ws3.addRow([String(i.pos), i.best || '', i.art, i.farbe, i.txt]);
@@ -876,28 +898,28 @@ async function exportXlsx() {
     r.eachCell({ includeEmpty: true }, c => { if (c.col <= 5) c.border = { bottom: thin }; });
   }
 
-  const ws4 = wb.addWorksheet('Stammdaten', { views: [{ state: 'frozen', ySplit: 1 }] });
+  const ws4 = wb.addWorksheet(L('Stammdaten', 'Master data'), { views: [{ state: 'frozen', ySplit: 1 }] });
   ws4.columns = [{ width: 14 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 9 }, { width: 34 }];
-  const h4 = ws4.addRow(['Artikel', 'Kette A', 'Kette B', 'Schuß H', 'Schuß J', 'Stk.L.', 'Quelle']);
+  const h4 = ws4.addRow(L(['Artikel', 'Kette A', 'Kette B', 'Schuß H', 'Schuß J', 'Stk.L.', 'Quelle'], ['Article', 'Warp A', 'Warp B', 'Weft H', 'Weft J', 'm/pc', 'Source']));
   h4.eachCell(c => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.ink } }; c.font = { name: 'Arial', bold: true, color: { argb: C.paper }, size: 9 }; });
   for (const a of Object.keys(ARTM).sort()) {
     const v = ARTM[a];
-    const r = ws4.addRow([a, v.kA, v.kB, v.sH, v.sJ, v.div || DIVSTD, v.q || 'eingebettet']);
+    const r = ws4.addRow([a, v.kA, v.kB, v.sH, v.sJ, v.div || DIVSTD, srcT(v.q || 'eingebettet')]);
     r.font = { name: 'Arial', size: 10 };
     [2, 3, 4, 5].forEach(c => r.getCell(c).numFmt = '#,##0.000');
     r.getCell(6).font = { name: 'Arial', size: 10, bold: !v.div };
     r.eachCell({ includeEmpty: true }, c => { if (c.col <= 7) c.border = { bottom: thin }; });
   }
   ws4.addRow([]);
-  ws4.addRow(['Stk = bestellte Meter ÷ Stk.L. — Stk.L. je Artikel aus dem Artikel-Stamm (Schärlänge)']);
-  ws4.addRow(['Fett gedruckte Stk.L. = kein Wert im Stamm gefunden, Vorgabewert ' + DIVSTD + ' verwendet']);
-  ws4.addRow(['kg = Gew./Stk. × Stk, Faktoren aus der 60m-Spalte des Artikel-Stamms']);
+  ws4.addRow([L('Stk = bestellte Meter ÷ Stk.L. — Stk.L. je Artikel aus dem Artikel-Stamm (Schärlänge)', 'Pieces = metres ordered ÷ piece length (m/pc), per article from the article master')]);
+  ws4.addRow([L('Fett gedruckte Stk.L. = kein Wert im Stamm gefunden, Vorgabewert ' + DIVSTD + ' verwendet', 'm/pc in bold = no value in the master, default of ' + DIVSTD + ' used')]);
+  ws4.addRow([L('kg = Gew./Stk. × Stk, Faktoren aus der 60m-Spalte des Artikel-Stamms', 'kg = weight per piece × pieces, factors from the 60 m column of the article master')]);
 
   const buf = await wb.xlsx.writeBuffer();
   const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Garnbedarf_' + pos.map(p => p.bestellung || 'PO').join('+') + '.xlsx';
+  a.download = L('Garnbedarf_', 'Yarn-requirement_') + pos.map(p => p.bestellung || 'PO').join('+') + '.xlsx';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
@@ -930,7 +952,7 @@ $('btnDemo').addEventListener('click', e => {
   $('err').style.display = 'none';
   const po = parsePO(DEMO_LINES); po.fileName = 'Demo-Bestellung.pdf';
   RESULT = { pos: [po] }; rerun();
-  $('status').textContent = 'Demo-Bestellung 260042 geladen (fiktive Daten, 7 Positionen).';
+  setStatus(() => L('Demo-Bestellung 260042 geladen (fiktive Daten, 7 Positionen).', 'Demo order 260042 loaded (fictional data, 7 lines).'));
 });
 if (/[?&]demo=1\b/.test(location.search)) setTimeout(() => $('btnDemo').click(), 50);
 $('auftrag').addEventListener('change', () => { if (RESULT) rerun(); });
@@ -941,6 +963,30 @@ $('divisor').addEventListener('change', e => {
   if (RESULT) rerun();
 });
 function showErr(msg) { const e = $('err'); e.style.display = 'block'; e.textContent = msg; }
+let STATUS = () => '';
+function setStatus(fn) { STATUS = fn; $('status').textContent = fn(); }
+function setLang(l) {
+  LANG = l;
+  document.documentElement.lang = l;
+  document.title = L(TITLE_DE, 'Yarn Requirement Calculator');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (el.dataset.de === undefined) el.dataset.de = el.innerHTML;
+    el.innerHTML = L(el.dataset.de, el.dataset.en);
+  });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  $('auftrag').placeholder = L('z. B. 176', 'e.g. 176');
+  $('divLabel').title = L(DIV_DE, 'Pieces = metres ordered ÷ piece length. Read per article from the article master; this value is only used when the master has none.');
+  $('pfHome').href = L('../../index.html', '../../index-en.html');
+  $('err').style.display = 'none';
+  $('status').textContent = STATUS();
+  if (RESULT) rerun();
+}
+const TITLE_DE = document.title, DIV_DE = $('divLabel').title;
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  setLang(b.dataset.lang);
+  try { const u = new URL(location.href); if (LANG === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang'); history.replaceState(null, '', u); } catch (e) { /* file:// */ }
+}));
+setLang(LANG);
 const shortBest = t => { const s = String(t).replace(/\.pdf$/i, ''); const all = s.match(/\d{3,}/g); return all ? all[all.length - 1] : s.slice(-8); };
 
 function rerun() {
@@ -955,7 +1001,7 @@ function rerun() {
   }
   const calc = compute(merged);
   for (const tag in seen) if (seen[tag] > 1)
-    calc.issues.unshift({ pos: '—', art: '—', best: tag, farbe: '—', typ: 'e', txt: 'Bestellung ' + tag + ' wurde ' + seen[tag] + '× geladen — Mengen sind doppelt gezählt!' });
+    calc.issues.unshift({ pos: '—', art: '—', best: tag, farbe: '—', typ: 'e', txt: L('Bestellung ' + tag + ' wurde ' + seen[tag] + '× geladen — Mengen sind doppelt gezählt!', 'Order ' + tag + ' was loaded ' + seen[tag] + ' times. Quantities are counted twice!') });
   RESULT.calc = calc; RESULT.auftragLabel = $('auftrag').value.trim();
   render(RESULT.pos, calc, RESULT.auftragLabel);
 }
@@ -965,21 +1011,21 @@ async function handleFiles(list) {
   const files = [...list];
   const xlsx = files.filter(f => /\.xlsx?$/i.test(f.name));
   const pdfs = files.filter(f => /\.pdf$/i.test(f.name));
-  const meldungen = [];
+  const meldungen = [], mTxt = () => meldungen.map(m => m()).join(' · ');
   try {
     // Stammdaten zuerst — Fehler bei einer Datei stoppen die anderen nicht
     for (const f of xlsx) {
       try {
         const r = await loadMaster(f);
-        meldungen.push(f.name + ': ' + r.typ + ', ' + r.n + ' Einträge (gesamt ' + r.gesamt + ')');
-      } catch (err) { meldungen.push('⚠ ' + err.message); }
+        meldungen.push(() => f.name + ': ' + L(r.typ, r.typ === 'Farbstamm' ? 'colour master' : 'article master') + ', ' + r.n + L(' Einträge (gesamt ', ' entries (total ') + r.gesamt + ')');
+      } catch (err) { meldungen.push(() => '⚠ ' + err.message); }
     }
     if (!pdfs.length) {
-      $('status').textContent = meldungen.join(' · ') || 'Keine PDF- oder XLSX-Datei erkannt.';
+      setStatus(() => mTxt() || L('Keine PDF- oder XLSX-Datei erkannt.', 'No PDF or XLSX file recognised.'));
       if (RESULT) rerun();
       return;
     }
-    $('status').textContent = (meldungen.length ? meldungen.join(' · ') + ' · ' : '') + 'Lese ' + pdfs.length + ' Bestellung(en) …';
+    setStatus(() => (meldungen.length ? mTxt() + ' · ' : '') + L('Lese ' + pdfs.length + ' Bestellung(en) …', 'Reading ' + pdfs.length + ' order(s) …'));
     const pos = [];
     for (const f of pdfs) {
       const doc = await pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
@@ -989,15 +1035,15 @@ async function handleFiles(list) {
         lines = lines.concat(buildLines(tc.items));
       }
       const po = parsePO(lines);
-      if (!po.positions.length) throw new Error('Keine Positionen in ' + f.name + ' erkannt.');
+      if (!po.positions.length) throw new Error(L('Keine Positionen in ' + f.name + ' erkannt.', 'No order lines found in ' + f.name + '.'));
       po.fileName = f.name;
       pos.push(po);
     }
     RESULT = { pos };
     rerun();
-    $('status').textContent = (meldungen.length ? meldungen.join(' · ') + ' · ' : '') +
-      pos.map(p => p.bestellung || p.fileName).join(' + ') + ' geladen.';
-  } catch (err) { showErr('Verarbeitung fehlgeschlagen: ' + err.message); }
+    setStatus(() => (meldungen.length ? mTxt() + ' · ' : '') +
+      pos.map(p => p.bestellung || p.fileName).join(' + ') + L(' geladen.', ' loaded.'));
+  } catch (err) { showErr(L('Verarbeitung fehlgeschlagen: ', 'Could not process the file: ') + err.message); }
 }
 
 </script>

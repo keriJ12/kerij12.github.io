@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Orders to courier file: turns the order export of a wholesale retailer into the upload file a courier needs, and marks everything a person should check."><title>Orders to Courier File — Tool | Keri Janschitz</title><link rel="stylesheet" href="site.css?v=67e50933"><link rel="stylesheet" href="english.css?v=d4281036"><link rel="stylesheet" href="theme-midnight.css?v=eebdbea1"></head>
+<body class="cs-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="logo" href="index-en.html">Keri Janschitz <small>PORTFOLIO</small></a><nav class="site-nav" aria-label="Main navigation"><a href="index-en.html#case-studies">Case Studies</a><a href="index-en.html#tools" aria-current="page">Tools</a><a href="index-en.html#about">About</a><a class="lang-switch" href="case-waybill.html" lang="zh-Hant" hreflang="zh-Hant" title="中文版">中文</a><a class="btn small primary" href="work/waybill/index.html?demo=1&amp;lang=en" target="_blank" rel="noopener">Open the tool ↗</a></nav></div></header>
+<main id="main">
+<section class="cs-hero" id="top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index-en.html">Portfolio home</a><span>/</span><a href="index-en.html#tools">Tools</a><span>/</span><span>E-commerce shipping · Courier booking</span></nav><h1>Orders to Courier File: drop the order export, get the file the courier accepts</h1><p class="cs-intro">A small tool I made for a friend, who downloads orders from a wholesale retailer and hands them to a courier. The two Excel formats have nothing in common. The tool reads the orders, fills the five fixed columns the courier needs, and marks in yellow whatever a person should check.</p><div class="actions"><a class="btn primary" href="work/waybill/index.html?demo=1&amp;lang=en" target="_blank" rel="noopener">Open with the demo order ↗</a><a class="btn" href="#c3">Design decisions ↓</a></div></div><div class="wrap"><ul class="cs-meta"><li>Made for a friend</li><li>Requirements · AI-assisted build</li><li>2026 · Original is a Windows app · This is a web demo</li><li>Files stay in the browser</li></ul></div><div class="wrap cs-hero-shots cs-hero-one"><figure><img src="assets/work-waybill.png" alt="Orders to courier file: a yellow bar says 6 fields are left to check, above a table with parcels, recipient, address, phone and notes"><figcaption>After loading the demo order: yellow fields are not checked yet, with the reason and a one-click fix on the right. Names, addresses and phone numbers are fictional</figcaption></figure></div></section>
+
+<div class="wrap cs-layout">
+<aside class="cs-toc" aria-label="Chapters"><ol><li><a href="#c1"><span>01</span>Context</a></li><li><a href="#c2"><span>02</span>Problem</a></li><li><a href="#c3"><span>03</span>Design decisions</a></li><li><a href="#c4"><span>04</span>How it works</a></li><li><a href="#c5"><span>05</span>Limits</a></li></ol><a class="cs-toc-back" href="index-en.html#tools">← Back to Tools</a></aside>
+<div class="cs-body">
+<section class="cs-chapter" id="c1"><h2 class="cs-chapter-title"><span>01</span>Context</h2>
+<article class="cs-card"><span class="cs-label">The setting</span><h3>Two systems, two formats, and a person copying in between</h3><p>The retailer’s export has many columns, with the address split into several parts. The courier accepts exactly five: shipping date, parcels, recipient, address and phone. For every shipment, someone had to move the data across field by field.</p></article>
+</section>
+
+<section class="cs-chapter" id="c2"><h2 class="cs-chapter-title"><span>02</span>Problem</h2>
+<article class="cs-card"><span class="cs-label">Problem statement</span><h3>Copying is easy. Knowing which field not to copy is hard</h3><p>Most orders can go straight across, but some need a person. Three items do not always mean three parcels. Address line 3 is sometimes a floor and sometimes a different full address. Phone numbers stored as numbers lose their leading 0. Get one of these wrong and the parcel goes to the wrong place, or nowhere.</p></article>
+</section>
+
+<section class="cs-chapter" id="c3"><h2 class="cs-chapter-title"><span>03</span>Design decisions</h2>
+<article class="cs-card"><span class="cs-label">Decision · Core</span><h3>Uncertain fields turn yellow; the tool does not decide</h3><p>Every field has a state: yellow is not checked, green is checked, red is missing and blocks the export. People only look at the yellow fields instead of rereading the whole table.</p></article>
+<article class="cs-card"><span class="cs-label">Decision · Parcels</span><h3>Parcels default to 1, never to the item quantity</h3><p>If more than one item is due, or an order has several rows, the tool asks to confirm the number of parcels. Changing it is up to the person.</p></article>
+<article class="cs-card"><span class="cs-label">Decision · Address</span><h3>Address line 3 gets two buttons and is never added automatically</h3><p>If line 3 starts like a city or county, the tool says it is another full address. “Use this address” or “Add to the address” replaces the copying and pasting.</p></article>
+<article class="cs-card"><span class="cs-label">Decision · Version 2</span><h3>Put the warning on the field that needs it</h3><p>Version 1 only wrote notes in the last column, so people had to work out which field was meant. Version 2 turns that field yellow, and one click edits it.</p></article>
+</section>
+
+<section class="cs-chapter" id="c4"><h2 class="cs-chapter-title"><span>04</span>How it works</h2>
+<article class="cs-card"><span class="cs-label">Original</span><h3>A Windows app that needs no installation</h3><ul class="cs-list"><li>Written in C#, opens with a double-click.</li><li>Reads the contents of the .xlsx directly, because the retailer’s export is sometimes non-standard and Excel refuses to open it.</li><li>Saves as .xls from the courier’s own template, with unchecked fields still marked yellow in the file.</li></ul></article>
+<article class="cs-card"><span class="cs-label">Web demo</span><h3>Same rules, nothing to install</h3><p>SheetJS reads and writes the Excel files in the browser. The conversion rules were rewritten from the original, and the interface switches between Chinese and English. Order data never leaves the computer.</p></article>
+</section>
+
+<section class="cs-chapter" id="c5"><h2 class="cs-chapter-title"><span>05</span>Limits</h2>
+<article class="cs-card"><span class="cs-label">Limits</span><h3>It knows one retailer’s export and one courier’s format</h3><p>If column names change, the tool cannot read them and says which ones are missing. The .xls from the web demo has no yellow marks, but the download message says how many fields are still unchecked. Files from the web demo have not been tested in the courier’s system.</p></article>
+<article class="cs-card"><span class="cs-label">Data protection</span><h3>All demo data is fictional</h3><p>Real orders contain customers’ names, addresses and phone numbers, so the original screens and files are not shown here. The names of the retailer and the courier are left out too.</p><div class="actions"><a class="btn primary" href="work/waybill/index.html?demo=1&amp;lang=en" target="_blank" rel="noopener">Open the tool ↗</a><a class="btn" href="case-annotator-en.html">Back to the first tool: Sample Annotator →</a></div></article>
+<div class="back-row"><a class="btn" href="index-en.html">← Back to the portfolio</a><a class="btn" href="index-en.html#tools">All tools</a></div>
+</section>
+
+</div></div>
+</main>
+<footer class="site-footer"><div class="wrap"><a class="logo" href="index-en.html">Keri Janschitz <small>PORTFOLIO</small></a><span>Tools 04 · Orders to Courier File · 2026 · <a href="mailto:Kerijanschitz@outlook.com">Kerijanschitz@outlook.com</a> · <a href="case-waybill.html" lang="zh-Hant">中文版</a></span><a href="#top">Back to top ↑</a></div></footer>
+<script src="case.js?v=6e9b398c"></script></body></html>

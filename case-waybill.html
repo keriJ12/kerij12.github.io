@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="訂單轉託運檔：把量販通路後台的訂單 Excel 轉成貨運公司的託運上傳檔，要人確認的地方標成黃色，不自動猜。"><title>訂單轉託運檔｜Tools — Keri Janschitz 作品集</title><link rel="stylesheet" href="site.css?v=67e50933"><link rel="stylesheet" href="theme-midnight.css?v=eebdbea1"></head>
+<body class="cs-page">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header"><div class="wrap"><a class="logo" href="index-zh.html">Keri Janschitz <small>PORTFOLIO</small></a><nav class="site-nav" aria-label="網站導覽"><a href="index-zh.html#case-studies">Case Studies</a><a href="index-zh.html#tools" aria-current="page">Tools</a><a href="index-zh.html#about">About</a><a class="lang-switch" href="case-waybill-en.html" lang="en" hreflang="en" title="English version">EN</a><a class="btn small primary" href="work/waybill/index.html?demo=1" target="_blank" rel="noopener">開啟工具 ↗</a></nav></div></header>
+<main id="main">
+<section class="cs-hero" id="top"><div class="wrap"><nav class="crumbs" aria-label="路徑"><a href="index-zh.html">作品集首頁</a><span>/</span><a href="index-zh.html#tools">Tools</a><span>/</span><span>電商出貨 · 託運作業</span></nav><h1><span class="nw">訂單轉託運檔｜</span><span class="nw">丟進訂單，</span><span class="nw">產出貨運公司的制式檔</span></h1><p class="cs-intro">幫朋友做的小工具。朋友從量販通路的後台下載訂單，再交給貨運公司出貨，但兩邊的 Excel 格式完全不同。這個工具讀進訂單，整理成貨運公司的五個固定欄位，並把需要人確認的地方標成黃色。</p><div class="actions"><a class="btn primary" href="work/waybill/index.html?demo=1" target="_blank" rel="noopener">開啟工具並載入示範訂單 ↗</a><a class="btn" href="#c3">看設計決策 ↓</a></div></div><div class="wrap"><ul class="cs-meta"><li>幫朋友做的工具</li><li>需求定義 · AI 輔助實作</li><li>2026 · 原版是 Windows 程式 · 這裡是網頁示範版</li><li>檔案只在瀏覽器裡處理</li></ul></div><div class="wrap cs-hero-shots cs-hero-one"><figure><img src="assets/work-waybill.png" alt="訂單轉託運檔：黃色總檢列寫著還有 6 格要核對，下方表格列出件數、收貨人、地址、電話與核對事項"><figcaption>載入示範訂單後：黃色是還沒核對的格子，右邊寫明原因和可以直接按的處理方式。姓名、地址、電話都是虛構的</figcaption></figure></div></section>
+
+<div class="wrap cs-layout">
+<aside class="cs-toc" aria-label="章節目錄"><ol><li><a href="#c1"><span>01</span>背景</a></li><li><a href="#c2"><span>02</span>問題</a></li><li><a href="#c3"><span>03</span>設計決策</a></li><li><a href="#c4"><span>04</span>技術重點</a></li><li><a href="#c5"><span>05</span>限制與誠實說明</a></li></ol><a class="cs-toc-back" href="index-zh.html#tools">← 返回 Tools</a></aside>
+<div class="cs-body">
+<section class="cs-chapter" id="c1"><h2 class="cs-chapter-title"><span>01</span>背景</h2>
+<article class="cs-card"><span class="cs-label">現場</span><h3>兩個系統，兩種格式，中間靠人複製貼上</h3><p>通路後台匯出的訂單有很多欄位，地址還分成好幾段。貨運公司只收固定的五欄：出貨日期、件數、收貨人、地址、電話。每次出貨，都要有人把資料一格一格搬過去。</p></article>
+</section>
+
+<section class="cs-chapter" id="c2"><h2 class="cs-chapter-title"><span>02</span>問題</h2>
+<article class="cs-card"><span class="cs-label">問題陳述</span><h3>搬資料不難，難的是知道哪一格不能直接搬</h3><p>大部分訂單照搬就好，但有幾種一定要人看過：買了三件，不代表要寄三箱；第三段地址有時是樓層，有時是另一個完整地址；電話存成數字後，開頭的 0 會不見。這些錯了，包裹就會寄錯或送不到。</p></article>
+</section>
+
+<section class="cs-chapter" id="c3"><h2 class="cs-chapter-title"><span>03</span>設計決策</h2>
+<article class="cs-card"><span class="cs-label">決策 · 核心</span><h3>不確定的地方標黃色，不替人決定</h3><p>工具把每一格分成三種狀態：黃色是還沒核對，綠色是已核對，紅色是缺資料，補齊才能匯出。人只需要看黃色的格子，不用整張表重看一遍。</p></article>
+<article class="cs-card"><span class="cs-label">決策 · 件數</span><h3>件數預設 1，不拿商品數量當箱數</h3><p>待出數大於 1，或同一張訂單有好幾列時，只提醒「請確認件數」或「是否併箱」，要不要改由人決定。</p></article>
+<article class="cs-card"><span class="cs-label">決策 · 地址</span><h3>第三段地址給兩個按鈕，不自動接上</h3><p>如果第三段開頭像「某某市」「某某縣」，工具會提醒這是另一個完整地址。可以選「改用這個地址」或「接在地址後面」，不用再複製貼上。</p></article>
+<article class="cs-card"><span class="cs-label">決策 · 第二版</span><h3>把提醒放到出問題的那一格</h3><p>第一版只在表格最右邊寫提醒，還要自己對回是哪一格。第二版直接把那一格變成黃色，點一下就能改。</p></article>
+</section>
+
+<section class="cs-chapter" id="c4"><h2 class="cs-chapter-title"><span>04</span>技術重點</h2>
+<article class="cs-card"><span class="cs-label">原版</span><h3>免安裝的 Windows 程式</h3><ul class="cs-list"><li>用 C# 寫成，連按兩下就能開。</li><li>直接解析 .xlsx 檔案內容，因為後台匯出的檔案有時不標準，Excel 會拒絕開啟。</li><li>用貨運公司的原始範本存成 .xls，還沒核對的格子在檔案裡也有黃底。</li></ul></article>
+<article class="cs-card"><span class="cs-label">網頁示範版</span><h3>規則相同，不用安裝</h3><p>用 SheetJS 在瀏覽器裡讀寫 Excel，轉檔規則照原版重寫，介面可切換中文和英文。訂單資料不會離開電腦。</p></article>
+</section>
+
+<section class="cs-chapter" id="c5"><h2 class="cs-chapter-title"><span>05</span>限制與誠實說明</h2>
+<article class="cs-card"><span class="cs-label">限制</span><h3>只認得一個通路的訂單和一家貨運公司的格式</h3><p>欄名改了就讀不到，工具會說明缺了哪一欄。網頁版匯出的 .xls 沒有黃底，但下載後會提醒還有幾格沒核對。網頁版產生的檔案還沒有實際上傳到貨運系統測試。</p></article>
+<article class="cs-card"><span class="cs-label">資料保護</span><h3>示範資料全部是虛構的</h3><p>原始訂單有真實客戶的姓名、地址和電話，所以作品集沒有放原版的畫面和檔案，通路和貨運公司的名稱也拿掉了。</p><div class="actions"><a class="btn primary" href="work/waybill/index.html?demo=1" target="_blank" rel="noopener">開啟工具 ↗</a><a class="btn" href="case-annotator.html">回到第一個工具：布樣標註 →</a></div></article>
+<div class="back-row"><a class="btn" href="index-zh.html">← 返回作品集首頁</a><a class="btn" href="index-zh.html#tools">其他 Tools</a></div>
+</section>
+
+</div></div>
+</main>
+<footer class="site-footer"><div class="wrap"><a class="logo" href="index-zh.html">Keri Janschitz <small>PORTFOLIO</small></a><span>Tools 04 · 訂單轉託運檔 · 2026 · <a href="mailto:Kerijanschitz@outlook.com">Kerijanschitz@outlook.com</a> · <a href="case-waybill-en.html" lang="en">English</a></span><a href="#top">回到頂端 ↑</a></div></footer>
+<script src="case.js?v=6e9b398c"></script></body></html>
