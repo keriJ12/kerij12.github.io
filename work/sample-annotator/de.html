@@ -6,26 +6,26 @@
 <title>Muster beschriften</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* 版面：左側工具列、中間照片、右側固定面板。沒選標籤時面板是輸出設定，選了標籤就換成標籤設定；手機改成上下排，面板在下方。
    配色和洗標組合器相同（淺灰藍）；照片四周用很淡的灰藍，避免影響判斷布的顏色。 */
 :root {
-  --bg: #eceff3; --surface: #fbfcfd; --field: #f1f4f8; --ink: #15202c; --muted: #5a6676; --line: #d2d8e0; --line-strong: #7d8999;
-  --accent: #2c49c9; --accent-ink: #ffffff; --tint: #e3e8fb; --stage: #dfe3e8; --focus: #2c49c9; --danger: #b3261e;
-  --font-ui: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --bg: #f2f5f8; --surface: #ffffff; --field: #f1f4f8; --ink: #17212e; --muted: #5b6778; --line: #e3e8ee; --line-strong: #8591a1;
+  --accent: #29446f; --accent-ink: #ffffff; --tint: #e4ebf5; --stage: #e4e9ef; --focus: #3a6bc4; --danger: #a8322a; --pill: #ffffff;
+  --font-ui: "Inter", "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --font-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #11151b; --surface: #181e26; --field: #202833; --ink: #e5e9ef; --muted: #97a2b0; --line: #2b3440; --line-strong: #6b788a;
-    --accent: #8197ff; --accent-ink: #11151b; --tint: #232c48; --stage: #1f2329; --focus: #a9b8ff; --danger: #ff8f86;
+    --bg: #10151c; --surface: #171e27; --field: #212a35; --ink: #e6ebf2; --muted: #9ba7b6; --line: #28323e; --line-strong: #6d7a8b;
+    --accent: #a9c1ea; --accent-ink: #122036; --tint: #26354c; --stage: #0c1016; --focus: #a9c1ea; --danger: #f29a92; --pill: #35424f;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #11151b; --surface: #181e26; --field: #202833; --ink: #e5e9ef; --muted: #97a2b0; --line: #2b3440; --line-strong: #6b788a;
-    --accent: #8197ff; --accent-ink: #11151b; --tint: #232c48; --stage: #1f2329; --focus: #a9b8ff; --danger: #ff8f86;
+  --bg: #10151c; --surface: #171e27; --field: #212a35; --ink: #e6ebf2; --muted: #9ba7b6; --line: #28323e; --line-strong: #6d7a8b;
+    --accent: #a9c1ea; --accent-ink: #122036; --tint: #26354c; --stage: #0c1016; --focus: #a9c1ea; --danger: #f29a92; --pill: #35424f;
   color-scheme: dark;
 }
 [hidden] { display: none !important; }
@@ -148,7 +148,6 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
   .bar .quiet { min-width: 44px; }
   .rail { flex-direction: row; justify-content: space-between; gap: 2px; padding: 4px 6px; border: 0; border-top: 1px solid var(--line); overflow: visible; }
   .tool { flex: 1 1 auto; min-width: 48px; min-height: 48px; padding: 5px 2px 4px; font-size: 11.5px; }
-  .tool kbd { display: none; }
   .sep { width: 1px; height: auto; margin: 8px 2px; }
   .panel { border: 0; border-top: 1px solid var(--line); max-height: 46dvh; }
   .out { display: none; }
@@ -170,6 +169,123 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
 }
 @media (max-width: 760px) and (max-height: 560px) { .rail { display: none; } }
 @media (max-width: 350px) { .tool { font-size: 10.5px; min-width: 0; } .rail .sep { display: none; } .actions-out { gap: 5px; padding-inline: 8px; } .actions-out .btn { padding-inline: 6px; font-size: 13px; } #outToggle { width: 40px; } #copyBtn svg { display: none; } }
+
+/* ---- quieter finish: tone instead of outlines, one dark accent, thin icons ---- */
+svg { stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pf-bar { padding: 8px 20px; border: 0; }
+.bar { padding: 12px 20px; }
+.brand { font-size: 18px; letter-spacing: -.01em; margin-right: 16px; }
+.btn { border-color: transparent; background: var(--field); }
+.btn:hover:not(:disabled) { border-color: transparent; background: var(--tint); }
+.btn.quiet { background: transparent; color: var(--muted); }
+.btn.soft { background: var(--tint); border-color: transparent; color: var(--accent); }
+.btn.primary { font-weight: 600; }
+.rail { padding: 14px 10px; gap: 6px; }
+.tool { color: var(--muted); border-radius: 10px; }
+.tool[aria-pressed="true"] { background: var(--tint); color: var(--accent); font-weight: 700; }
+.sep { margin: 8px 14px; }
+canvas { border-radius: 3px; box-shadow: 0 1px 2px rgba(20,33,50,.12), 0 14px 36px rgba(20,33,50,.16); }
+.panel :is(input[type=text], input[type=number], select) { border-color: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.panel :is(input[type=text], input[type=number], select):hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.panel select:not(.x) { appearance: none; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%237d8999' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E"); background-position: right 12px center; background-repeat: no-repeat; }
+.panel input[type=number] { appearance: textfield; text-align: center; }
+.panel input[type=number]::-webkit-inner-spin-button { appearance: none; }
+.out, .pop { padding: 20px 20px 16px; gap: 20px; }
+.pop { padding-bottom: 0; }
+.field { gap: 8px; }
+.words { gap: 10px; }
+.words > label { font-size: 15px; }
+.chip { border: 0; background: var(--field); border-radius: 8px; }
+.chip:hover { background: var(--tint); }
+.chips.arrows { gap: 0; background: var(--field); border-radius: 8px; }
+.arrows .chip { background: transparent; color: var(--muted); font-size: 13px; }
+.arrows .chip:hover { background: var(--tint); color: var(--accent); }
+.seg { border: 0; background: var(--field); border-radius: 10px; padding: 3px; overflow: visible; }
+.seg button { border-radius: 8px; min-height: 34px; color: var(--muted); }
+.seg button + button { border: 0; }
+.seg button[aria-pressed="true"] { background: var(--pill); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(20,33,50,.2); }
+.seg button:focus-visible { outline-offset: 0; }
+#colors, #frameColors { gap: 10px; }
+.sw { width: 28px; height: 28px; border: 0; box-shadow: inset 0 0 0 1px rgba(125,137,153,.6); }
+.sw[aria-pressed="true"], .sw-custom.on { box-shadow: inset 0 0 0 1px rgba(125,137,153,.6), 0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--accent); }
+.sw-custom { background: radial-gradient(circle, var(--surface) 0 48%, transparent 52%), conic-gradient(#c9504b, #d9b14a, #5c9a63, #4a7fb8, #8463a5, #c9504b); box-shadow: none; }
+.bgsw { width: 38px; height: 28px; border-color: rgba(120,135,155,.45); }
+.bgsw[aria-pressed="true"] { outline-width: 2px; }
+.bgsw.none { background: linear-gradient(to top right, #fff calc(50% - .8px), #8591a1 calc(50% - .8px) calc(50% + .8px), #fff calc(50% + .8px)); }
+.same { border-color: transparent; background: var(--field); }
+.same[aria-pressed="true"] { background: var(--tint); color: var(--accent); border-color: transparent; font-weight: 700; }
+input[type=range] { appearance: none; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--line-strong) 55%, transparent); }
+input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--line-strong) 55%, transparent); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7.5px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--accent), 0 1px 4px rgba(20,33,50,.25); }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--accent); }
+.more summary { list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: ""; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); margin-right: 5px; }
+.more[open] summary::after { transform: rotate(-135deg); }
+.more-body { gap: 20px; }
+.pop .actions { margin-inline: -20px; padding: 12px 20px; }
+.actions-out { padding: 12px 20px 16px; }
+#delBtn, .pop .actions #dupBtn { background: transparent; }
+#delBtn:hover, .pop .actions #dupBtn:hover { background: var(--field); }
+.howto { padding-bottom: 20px; }
+@media (max-width: 760px) {
+  .pf-bar { padding: 8px 14px; } .bar { padding: 6px 12px; }
+  .rail { padding: 4px 6px; } .sep { margin: 10px 2px; }
+  .out, .pop { padding: 14px 14px 14px; gap: 16px; } .pop { padding-bottom: 0; }
+  .pop .actions { margin-inline: -14px; padding: 8px 14px; } .actions-out { padding: 8px 12px; }
+  .seg button { min-height: 40px; } .sw { width: 36px; height: 36px; } .bgsw { width: 46px; height: 38px; }
+}
+@media (max-width: 350px) { .actions-out { padding-inline: 8px; } #colors, #frameColors { gap: 7px; } }
+
+/* ---- colours in the photo ---- */
+.clr { display: grid; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.clr[hidden], .clr-chip[hidden] { display: none; }
+.clr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.clr-list { display: grid; gap: 4px; margin-inline: -8px; }
+.clr-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 7px 8px; border: 0; border-radius: 10px; background: transparent; text-align: left; }
+.clr-row:hover { background: var(--field); }
+.clr-sw { flex: none; width: 40px; height: 40px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(125,137,153,.45); }
+.clr-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.clr-name { font-size: 14.5px; font-weight: 600; }
+.clr-code, .clr-alt { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.clr-add { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--field); color: var(--accent); font-size: 18px; line-height: 1; }
+.clr-row:hover .clr-add { background: var(--tint); }
+.clr-note { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.clr-chip { justify-self: start; display: inline-flex; align-items: center; gap: 8px; text-align: left; }
+.clr-chip i { flex: none; width: 16px; height: 16px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(125,137,153,.5); }
+@media (max-width: 760px) {
+  .out { display: flex; } .out > :not(.clr) { display: none; }
+  .panel.show-out .out > :not(.clr):not(.howto) { display: grid; }
+  .panel:has(.pop:not([hidden])) .out { display: none; }
+  .panel:has(.clr[hidden]):not(.show-out) .out { display: none; }
+  .clr { border: 0; padding: 0; gap: 8px; }
+  .clr-list { display: flex; overflow-x: auto; gap: 8px; margin: 0 -14px; padding: 0 14px 2px; }
+  .clr-row { flex: none; width: auto; max-width: 250px; background: var(--field); padding: 8px 12px 8px 8px; }
+  .clr-add, .clr-alt { display: none; }
+  .tool { min-width: 42px; }
+}
+@media (max-width: 760px) { .rail { overflow-x: auto; scrollbar-width: none; } .tool { min-width: 0; flex: 1 0 auto; padding-inline: 4px; } }
+@media (max-width: 375px) { html[lang|=de] .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } html[lang|=de] .tool svg { width: 22px; height: 22px; } }
+
+/* ---- tracking numbers ---- */
+.trk { display: grid; gap: 10px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.trk [hidden], .chips[hidden] { display: none; }
+.trk textarea { width: 100%; min-height: 62px; max-height: 130px; resize: vertical; padding: 9px 11px; border: 0; border-radius: 8px; background: var(--field); color: var(--ink); font: inherit; font-size: 14px; line-height: 1.5; box-shadow: inset 0 0 0 1px var(--line); }
+.trk textarea:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.trk textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.trk textarea::placeholder { color: var(--muted); }
+.trk-list { display: grid; gap: 14px; }
+.trk-list:empty { display: none; }
+.trk-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; }
+.trk-num { font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.trk-add { width: 32px; height: 32px; border: 0; border-radius: 8px; background: var(--field); color: var(--accent); font-size: 18px; line-height: 1; justify-self: end; }
+.trk-add:hover { background: var(--tint); }
+.panel .trk-row select { min-height: 34px; padding-block: 4px; font-size: 13.5px; }
+.trk-open { font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 6px 2px; white-space: nowrap; }
+.trk-open:hover { text-decoration: underline; } .trk-open.off { color: var(--muted); font-weight: 400; pointer-events: none; opacity: .75; }
+.trk-foot { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 760px) { .trk textarea { font-size: 16px; } .trk-add { width: 44px; height: 44px; } .panel .trk-row select { min-height: 44px; font-size: 16px; } .trk-open { padding: 12px 4px; } }
 </style>
 </head>
 <body>
@@ -186,13 +302,14 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
 </div>
 
 <div class="rail" role="group" aria-label="Werkzeuge">
-  <button class="tool" id="t-rect" data-tool="rect" aria-pressed="true" type="button" title="Rahmen aufziehen (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1"/></svg><span>Rahmen</span><kbd aria-hidden="true">B</kbd></button>
-  <button class="tool" id="t-ellipse" data-tool="ellipse" aria-pressed="false" type="button" title="Kreis aufziehen (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg><span>Kreis</span><kbd aria-hidden="true">C</kbd></button>
-  <button class="tool" id="t-none" data-tool="none" aria-pressed="false" type="button" title="Klicken für Text (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h14M12 6v13"/></svg><span>Text</span><kbd aria-hidden="true">T</kbd></button>
+  <button class="tool" id="t-rect" data-tool="rect" aria-pressed="true" type="button" title="Rahmen aufziehen (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1"/></svg><span>Rahmen</span></button>
+  <button class="tool" id="t-ellipse" data-tool="ellipse" aria-pressed="false" type="button" title="Kreis aufziehen (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg><span>Kreis</span></button>
+  <button class="tool" id="t-none" data-tool="none" aria-pressed="false" type="button" title="Klicken für Text (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h14M12 6v13"/></svg><span>Text</span></button>
+  <button class="tool" id="t-color" data-tool="color" aria-pressed="false" type="button" title="Auf den Stoff klicken und Farbe beschriften (I)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 6 5 5M14.5 7.5 5 17v2.5h2.5L17 10M15 5.5l1.2-1.2a2.3 2.3 0 0 1 3.4 3.4L18.4 9"/></svg><span>Farbe</span></button>
   <span class="sep"></span>
-  <button class="tool" id="cropBtn" type="button" title="Zuschneiden (K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v16h16"/><path d="M2 6h16v16"/></svg><span>Zuschneiden</span><kbd aria-hidden="true">K</kbd></button>
+  <button class="tool" id="cropBtn" type="button" title="Zuschneiden (K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v16h16"/><path d="M2 6h16v16"/></svg><span>Zuschneiden</span></button>
   <button class="tool" id="rotL" type="button" title="Links drehen (Shift+R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="11" height="11" rx="1.5"/><path d="M20 14V9a5 5 0 0 0-5-5h-5"/><path d="M13 1l-3 3 3 3"/></svg><span>Links</span></button>
-  <button class="tool" id="rotR" type="button" title="Rechts drehen (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="11" height="11" rx="1.5"/><path d="M4 14V9a5 5 0 0 1 5-5h5"/><path d="M11 1l3 3-3 3"/></svg><span>Rechts</span><kbd aria-hidden="true">R</kbd></button>
+  <button class="tool" id="rotR" type="button" title="Rechts drehen (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="11" height="11" rx="1.5"/><path d="M4 14V9a5 5 0 0 1 5-5h5"/><path d="M11 1l3 3-3 3"/></svg><span>Rechts</span></button>
 </div>
 
 <div class="stage" id="stage">
@@ -216,6 +333,18 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
 
 <aside class="panel" id="panel" aria-label="Einstellungen und Ausgabe">
   <div class="out">
+    <section class="clr" id="clr" aria-labelledby="clrH" hidden>
+      <div class="clr-head"><h2 id="clrH">Farben im Foto</h2><button type="button" class="same" id="whiteBtn">Weiß abgleichen</button></div>
+      <div class="clr-list" id="clrList"></div>
+      <p class="clr-note" id="clrNote" role="status"></p>
+    </section>
+    <section class="trk" id="trk" aria-labelledby="trkH">
+      <div class="clr-head"><h2 id="trkH">Sendungsnummern</h2><button type="button" class="same" id="trkLoad" title=".txt- oder .csv-Datei">Datei laden</button><input type="file" id="trkFile" accept=".txt,.csv,.tsv,text/plain,text/csv" hidden></div>
+      <textarea id="trkIn" rows="2" placeholder="Nummern oder ganze Versandmail einfügen" aria-labelledby="trkH" autocomplete="off" spellcheck="false"></textarea>
+      <div class="trk-list" id="trkList"></div>
+      <p class="clr-note" id="trkNote" role="status" hidden></p>
+      <div class="trk-foot" id="trkFoot" hidden><button type="button" class="same" id="trkCopy">Nummern und Links kopieren</button><button type="button" class="same" id="trkClear">Leeren</button></div>
+    </section>
     <div class="howto">
       <ol aria-label="So geht’s"><li>Auf dem Foto einen Rahmen aufziehen</li><li>Hier Text eingeben oder Vorlage wählen</li><li>„In E-Mail kopieren“ und in Outlook einfügen</li></ol>
     </div>
@@ -255,6 +384,8 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
       <label for="labelText"><b>Text</b></label>
       <input type="text" id="labelText" placeholder="z. B. 09.10.2026 – DHL" autocomplete="off">
       <div class="chips" id="presets" role="group" aria-label="Wort einfügen"></div>
+      <button type="button" class="chip clr-chip" id="colorChip" title="Farbe an dieser Stelle einfügen"><i></i><span></span></button>
+      <div class="chips" id="trkChips" role="group" aria-label="Sendungsnummer einfügen" hidden></div>
       <div class="chips arrows" id="arrows" role="group" aria-label="Pfeil einfügen"></div>
     </div>
     <div class="field"><span class="cap">Form</span>
@@ -377,7 +508,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
       $("empty").hidden = true; cv.hidden = false;
       $("copyBtn").disabled = $("saveBtn").disabled = false;
       updateOutMeta();
-      updateUndo(); fit();
+      white = null; picking = false; updateUndo(); fit(); detect();
     };
     im.src = src;
   }
@@ -515,7 +646,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
     const c = cropDraft;
     const full = c.x < 1 && c.y < 1 && c.w > W - 2 && c.h > H - 2;
     crop = full ? null : { x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h) };
-    exitCrop(); commit(cropBefore);
+    exitCrop(); commit(cropBefore); detect();
   }
   function cropHit(p) {
     const c = cropDraft, t = 16 / scale;
@@ -564,9 +695,248 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
   $("cropCancel").addEventListener("click", exitCrop);
   $("cropReset").addEventListener("click", () => { cropDraft = { x: 0, y: 0, w: W, h: H }; render(); });
 
+  // ---------- fabric colours: find the main colours, name them, put the name on the photo ----------
+  // Estimates from the photo only. Light, camera and white balance shift them, so the panel says so and offers a white reference.
+  const NAMES = `F7F7F5Weiß|F3EEE1Cremeweiß|E9DFC9Elfenbein|D8D9D9Hellgrau|B4B6B8Silbergrau|8B8E91Mittelgrau|5E6266Dunkelgrau|3C4146Anthrazit|1B1B1DSchwarz|7D8A96Schiefergrau|B8AFA3Warmgrau|C9BFAELeinengrau|D9C9A8Beige|CDBB97Leinen|B9A47CKhaki|A08A64Dunkelkhaki|C3A27ASand|B5895BCamel|9A8878Taupe|8A6242Braun|A9643AKaramell|6B4630Kaffeebraun|4A3226Dunkelbraun|2F2420Schwarzbraun|F6EBA6Hellgelb|F4D94AZitronengelb|EFBF2ESonnengelb|D09A2CSenfgelb|B88A35Ocker|F5C48EApricot|F39A3COrange|E0702EOrangerot|C2562FZiegelorange|A8452FRostrot|E8806AKoralle|F1B5A1Lachs|D8402FZinnober|C2222ERot|9B1C2CDunkelrot|6E1F2EBordeaux|7E3B33Rotbraun|F3D3D6Zartrosa|EBA6B4Rosa|D9668ARosenrosa|C9306EPink|B98288Altrosa|A8708EMauve|D9CBE4Helllila|B39BCBLavendel|8A5BA6Violett|59356FDunkelviolett|5B2E48Aubergine|CFE0EEHellblau|A3CBE8Himmelblau|7FA6C9Taubenblau|4E93CFAzurblau|2B66B1Blau|1F4AA0Königsblau|4F6D8CJeansblau|2F3F62Indigo|1C2740Marineblau|8FA3B3Graublau|1F5C7APetrol|1E8A9APfauenblau|49B4B8Türkis|A6DAD3Mint|3E9C86Smaragdtürkis|17805ASmaragd|3C9A4BGrün|8CC26AGrasgrün|C5D86DLimette|B4C49AHellgraugrün|94A58ASalbei|7E8B4BMoosgrün|6B6B35Olivgrün|4B4D2CDunkeloliv|4E5B45Militärgrün|2F5A3CWaldgrün|1F3A2DTannengrün|5E7F78Graugrün`.split("|").map((s) => ({ hex: "#" + s.slice(0, 6), name: s.slice(6) }));
+  const PANTONE = ``.split("|").filter(Boolean).map((s) => ({ code: s.slice(0, 2) + "-" + s.slice(2, 6), hex: "#" + s.slice(6, 12), name: s.slice(12) }));
+  const toLin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const toSrgb = (v) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)));
+  const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const rgbHex = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+  function rgbLab(c) {
+    const [r, g, b] = c.map(toLin), f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+    const x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), y = f(0.2126 * r + 0.7152 * g + 0.0722 * b), z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+  // CIEDE2000, the usual measure for "how different do two colours look"
+  function de2000([L1, a1, b1], [L2, a2, b2]) {
+    const R = Math.PI / 180, C = (Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2, G = 0.5 * (1 - Math.sqrt(C ** 7 / (C ** 7 + 25 ** 7)));
+    const p1 = a1 * (1 + G), p2 = a2 * (1 + G), c1 = Math.hypot(p1, b1), c2 = Math.hypot(p2, b2);
+    const hue = (b, a) => (a || b ? (Math.atan2(b, a) / R + 360) % 360 : 0), h1 = hue(b1, p1), h2 = hue(b2, p2);
+    let dh = h2 - h1; if (c1 * c2 === 0) dh = 0; else if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
+    const dL = L2 - L1, dC = c2 - c1, dH = 2 * Math.sqrt(c1 * c2) * Math.sin(dh / 2 * R), Lm = (L1 + L2) / 2, Cm = (c1 + c2) / 2;
+    let hm = h1 + h2; if (c1 * c2 !== 0) hm = Math.abs(h1 - h2) <= 180 ? hm / 2 : hm < 360 ? (hm + 360) / 2 : (hm - 360) / 2;
+    const t = 1 - 0.17 * Math.cos((hm - 30) * R) + 0.24 * Math.cos(2 * hm * R) + 0.32 * Math.cos((3 * hm + 6) * R) - 0.2 * Math.cos((4 * hm - 63) * R);
+    const sl = 1 + 0.015 * (Lm - 50) ** 2 / Math.sqrt(20 + (Lm - 50) ** 2), sc = 1 + 0.045 * Cm, sh = 1 + 0.015 * Cm * t;
+    const rt = -2 * Math.sqrt(Cm ** 7 / (Cm ** 7 + 25 ** 7)) * Math.sin(60 * Math.exp(-(((hm - 275) / 25) ** 2)) * R);
+    return Math.sqrt((dL / sl) ** 2 + (dC / sc) ** 2 + (dH / sh) ** 2 + rt * (dC / sc) * (dH / sh));
+  }
+  [NAMES, PANTONE].forEach((l) => l.forEach((o) => { o.lab = rgbLab(hexRgb(o.hex)); }));
+  const nearest = (list, lab, n) => list.map((o) => ({ o, d: de2000(lab, o.lab) })).sort((a, b) => a.d - b.d).slice(0, n).map((x) => x.o);
+
+  let white = null, found = [], picking = false;      // white = linear gains from the clicked white reference
+  const balance = (c) => (white ? c.map((v, i) => toSrgb(toLin(v) * white[i])) : c);
+  function describe(raw) {
+    const rgb = balance(raw), lab = rgbLab(rgb), p = nearest(PANTONE, lab, 3);
+    const o = { raw, hex: rgbHex(rgb), lab, name: nearest(NAMES, lab, 1)[0].name, pan: p };
+    o.text = p[0] ? `${o.name} ≈ ${p[0].code} TCX` : `${o.name} ${o.hex}`;
+    return o;
+  }
+  const middle = (px) => {   // mean of the middle half by lightness: weave shadows and glints drop out
+    px.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]);
+    const m = px.slice(Math.floor(px.length * 0.25), Math.max(1, Math.ceil(px.length * 0.75)));
+    return [0, 1, 2].map((i) => toSrgb(m.reduce((s, c) => s + toLin(c[i]), 0) / m.length));
+  };
+  function pixels(x, y, w, h, cw, ch) {
+    const c = document.createElement("canvas"); c.width = cw; c.height = ch;
+    const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(img, x, y, w, h, 0, 0, cw, ch);
+    const d = g.getImageData(0, 0, cw, ch).data, out = [];
+    for (let i = 0; i < d.length; i += 4) out.push(d[i + 3] < 128 ? null : [d[i], d[i + 1], d[i + 2]]);
+    return out;
+  }
+  function measure(x, y, w, h) {
+    x = clamp(x, 0, W - 1); y = clamp(y, 0, H - 1); w = clamp(w, 1, W - x); h = clamp(h, 1, H - y);
+    const px = pixels(x, y, w, h, 24, 24).filter(Boolean);
+    return px.length ? middle(px) : null;
+  }
+  const around = (p) => { const r = Math.max(6, 14 * base); return measure(p.x - r, p.y - r, r * 2, r * 2); };
+
+  function findColors() {
+    const v = outRect(), k = 150 / Math.max(v.w, v.h), cw = Math.max(8, Math.round(v.w * k)), ch = Math.max(8, Math.round(v.h * k));
+    const px = pixels(v.x, v.y, v.w, v.h, cw, ch), lab = px.map((c) => c && rgbLab(c)), idx = px.map((_, i) => i).filter((i) => px[i]);
+    if (!idx.length) return [];
+    const dist = (a, b) => 0.35 * (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;   // light and shadow on one cloth count less than hue
+    // farthest-point start, so a small but distinct swatch gets its own group
+    const cen = [lab[idx[Math.floor(idx.length / 2)]]];
+    while (cen.length < 9) {
+      const far = idx.map((i) => [Math.min(...cen.map((c) => dist(lab[i], c))), i]).sort((a, b) => a[0] - b[0]);
+      const q = far[Math.floor(far.length * 0.985)]; if (q[0] < 40) break; cen.push(lab[q[1]]);
+    }
+    let own = [];
+    for (let it = 0; it < 14; it++) {
+      const sum = cen.map(() => [0, 0, 0, 0]);
+      idx.forEach((i) => { let b = 0, bd = Infinity; cen.forEach((c, j) => { const d = dist(lab[i], c); if (d < bd) { bd = d; b = j; } }); own[i] = b; const s = sum[b]; s[0] += lab[i][0]; s[1] += lab[i][1]; s[2] += lab[i][2]; s[3]++; });
+      sum.forEach((s, j) => { if (s[3]) cen[j] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+    }
+    let gr = cen.map((c, j) => ({ c, m: idx.filter((i) => own[i] === j) })).filter((g) => g.m.length);
+    for (let again = true; again && gr.length > 1;) {
+      again = false; let best = [110, 0, 0];
+      gr.forEach((a, i) => gr.forEach((b, j) => { if (j > i) { const d = dist(a.c, b.c); if (d < best[0]) best = [d, i, j]; } }));
+      if (best[0] < 110) {
+        const [, i, j] = best, a = gr[i], b = gr[j], n = a.m.length + b.m.length;
+        a.c = a.c.map((x, q) => (x * a.m.length + b.c[q] * b.m.length) / n); a.m = a.m.concat(b.m); gr.splice(j, 1); again = true;
+      }
+    }
+    // the table or wall behind the cloth: pale, colourless and along most of the photo's edge
+    const isEdge = (i) => { const x = i % cw, y = (i / cw) | 0; return x < 2 || y < 2 || x > cw - 3 || y > ch - 3; }, edges = idx.filter(isEdge).length;
+    const avg = (g) => rgbLab(balance(middle(g.m.map((i) => px[i]))));
+    const back = (g, chroma) => { const c = avg(g); return c[0] > 70 && Math.hypot(c[1], c[2]) < chroma && g.m.filter(isEdge).length > edges * 0.45; };
+    const cloth = gr.filter((g) => !back(g, 7));
+    if (cloth.length) gr = cloth;
+    gr.forEach((g) => { g.last = back(g, 30) ? 1 : 0; });   // same thing in yellow light: could also be beige cloth, so it stays, at the end
+    return gr.map((g) => {
+      // where a label fits: the spot furthest from the edge of this colour; of equal spots the middle one
+      const far = new Uint16Array(cw * ch); g.m.forEach((i) => { far[i] = 999; });
+      const at_ = (x, y) => (x < 0 || y < 0 || x >= cw || y >= ch ? 0 : far[y * cw + x]);
+      for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) if (far[y * cw + x]) far[y * cw + x] = 1 + Math.min(at_(x - 1, y), at_(x, y - 1), at_(x - 1, y - 1), at_(x + 1, y - 1));
+      for (let y = ch - 1; y >= 0; y--) for (let x = cw - 1; x >= 0; x--) if (far[y * cw + x]) far[y * cw + x] = Math.min(far[y * cw + x], 1 + Math.min(at_(x + 1, y), at_(x, y + 1), at_(x + 1, y + 1), at_(x - 1, y + 1)));
+      let top = 0, solid = 0; g.m.forEach((i) => { top = Math.max(top, far[i]); if (far[i] > 1) solid++; });
+      const tops = g.m.filter((i) => far[i] >= top * 0.9), mx = tops.reduce((s, i) => s + i % cw, 0) / tops.length, my = tops.reduce((s, i) => s + ((i / cw) | 0), 0) / tops.length;
+      const off = (i) => (i % cw - mx) ** 2 + (((i / cw) | 0) - my) ** 2, at = tops.reduce((a, i) => (off(i) < off(a) ? i : a), tops[0]);
+      return { last: g.last, share: solid / idx.length, x: v.x + (at % cw + 0.5) / k, y: v.y + (((at / cw) | 0) + 0.5) / k, raw: middle(g.m.map((i) => px[i])) };
+    }).filter((g) => g.share > 0.025).sort((a, b) => a.last - b.last || b.share - a.share).slice(0, 5);
+  }
+  function detect() { try { found = findColors(); } catch { found = []; } listColors(); }
+  function listColors() {
+    const box = $("clrList"); box.textContent = "";
+    found.forEach((f) => {
+      const d = describe(f.raw), b = document.createElement("button"); b.type = "button"; b.className = "clr-row"; b.title = "Farbname auf das Foto setzen";
+      const mk = (cls, txt) => { const e = document.createElement("span"); e.className = cls; e.textContent = txt; return e; };
+      const s = mk("clr-sw", ""); s.style.background = d.hex;
+      const t = mk("clr-txt", ""); t.append(mk("clr-name", d.name), mk("clr-code", d.pan[0] ? `≈ ${d.pan[0].code} TCX ${d.pan[0].name}` : d.hex));
+      if (d.pan[1]) t.append(mk("clr-alt", `auch nah: ${d.pan[1].code}, ${d.pan[2].code}`));
+      const pl = mk("clr-add", "+"); pl.setAttribute("aria-hidden", "true"); b.append(s, t, pl);
+      b.addEventListener("click", () => addColor(f));
+      box.appendChild(b);
+    });
+    $("clr").hidden = !found.length;
+    $("whiteBtn").textContent = picking ? "Abbrechen" : white ? "Abgleich aufheben" : "Weiß abgleichen";
+    $("whiteBtn").setAttribute("aria-pressed", String(picking));
+    $("clrNote").textContent = picking ? "Im Foto auf etwas Weißes klicken, z. B. Papier." : white ? "Mit deinem Weißpunkt abgeglichen. Verbindlich ist nur die Farbkarte." : "Aus dem Foto geschätzt, das Licht beeinflusst das Ergebnis. Verbindlich ist nur die Farbkarte.";
+  }
+  // add a text label in a readable colour, fully on the photo and clear of other labels (dir 1: move down, -1: move up)
+  function placeText(text, px, py, raw, dir) {
+    settle();
+    const before = snap(), v = outRect(), fs = 27 * base;
+    ctx.font = `700 ${fs}px "Noto Sans TC", sans-serif`;
+    const half = ctx.measureText(text).width / 2 + fs * 0.6, lo = v.y + fs, hi = v.y + v.h - fs;
+    const x = half * 2 < v.w ? clamp(px, v.x + half, v.x + v.w - half) : v.x + v.w / 2; let y = clamp(py, lo, hi);
+    for (let n = 0; n < 20 && anns.some((a) => { const b = a._lb; return b && Math.abs(b.x + b.w / 2 - x) < b.w / 2 + half && Math.abs(b.y + b.h / 2 - y) < b.h / 2 + fs * 0.8; }); n++) { y += dir * fs * 1.9; if (y > hi) y = lo; if (y < lo) y = hi; }
+    const under = raw || measure(x - half, y - fs / 2, half * 2, fs) || [255, 255, 255], light = rgbLab(under)[0] >= 58;
+    anns.push(newAnn({ shape: "none", x, y, w: 0, h: 0, fs: 27, text, color: light ? "black" : "white", halo: raw ? "off" : light ? "white" : "black" }));
+    sel = anns.length - 1; pushHist(before); render(); showPop(false);
+  }
+  function addColor(f) { if (cropMode) exitCrop(); placeText(describe(f.raw).text, f.x, f.y, f.raw, 1); }
+  function pickColor(p) { const raw = around(p); if (raw) addColor({ raw, x: p.x, y: p.y }); }
+  function pickWhite(p) {
+    const raw = around(p); if (!raw) return;
+    const hi = Math.max(...raw), lo = Math.min(...raw);
+    if (lo < 90 || hi - lo > 80) { toast("Nicht weiß genug, bitte auf Papier oder weißen Stoff klicken"); return; }
+    white = raw.map((v) => toLin(238) / toLin(v)); picking = false; detect(); toast("Abgeglichen, Farben neu berechnet");
+  }
+  $("whiteBtn").addEventListener("click", () => { if (picking) picking = false; else if (white) white = null; else picking = true; if (cropMode) exitCrop(); detect(); });
+  // colour under the open label, offered as one more word to insert
+  function syncColorChip() {
+    const a = anns[sel], c = $("colorChip"); if (!a) return;
+    const n = norm(a), raw = a.shape === "none" ? around(a) : measure(n.x + n.w * 0.15, n.y + n.h * 0.15, n.w * 0.7, n.h * 0.7);
+    c.hidden = !raw; if (!raw) return;
+    const d = describe(raw); c.dataset.t = d.text; c.lastChild.textContent = d.text; c.firstChild.style.background = d.hex;
+  }
+  $("colorChip").addEventListener("mousedown", (e) => e.preventDefault());
+  $("colorChip").addEventListener("click", () => insertText($("colorChip").dataset.t, true));
+
+  // ---------- tracking numbers: paste or load text, recognise the carrier, put them on the photo ----------
+  // Everything stays in this page. A carrier only sees a number when its tracking link is opened.
+  const CARRIERS = {
+    DHL: { name: "DHL", re: /\bDHL\b/, url: "https://www.dhl.com/at-de/home/tracking.html?submit=1&tracking-id=" },
+    GLS: { name: "GLS", re: /\bGLS\b/, url: "https://gls-group.com/AT/en/parcel-tracking?match=" },
+    UPS: { name: "UPS", re: /\bUPS\b/, url: "https://www.ups.com/track?loc=de_AT&tracknum=" },
+    DPD: { name: "DPD", re: /\bDPD\b/, url: "https://tracking.dpd.de/status/de_DE/parcel/" },
+    FEDEX: { name: "FedEx", re: /\bFED ?EX\b/, url: "https://www.fedex.com/fedextrack/?trknbr=" },
+    POST: { name: "Post AT", re: /\bPOST(?:\.AT| AG)?\b|郵政/, url: "https://www.post.at/sv/sendungsdetails?snr=" },
+  };
+  let tracks = []; const trackPick = {};
+  const byLength = (n) => (/^00340\d{15}$/.test(n) ? "DHL" : n.length === 22 && n.startsWith("10") ? "POST" : ({ 10: "DHL", 11: "GLS", 14: "DPD", 15: "FEDEX" })[n.length] || "");
+  const named = (s) => Object.keys(CARRIERS).filter((k) => CARRIERS[k].re.test(s));
+  function parseTracks(text) {
+    const all = text.toUpperCase().replace(/[\u00a0\t;,|]/g, " "), only = named(all), out = [];
+    all.split(/\r?\n/).forEach((line) => {
+      const here = named(line), hits = []; let rest = line;
+      const say = (i) => { let k = ""; here.forEach((c) => { const m = line.slice(0, i).match(new RegExp(CARRIERS[c].re.source + "(?!.*" + CARRIERS[c].re.source + ")")); if (m && (!k || m.index > k.i)) k = { c, i: m.index }; }); return k ? k.c : here.length === 1 ? here[0] : ""; };
+      const take = (re, who) => { rest = rest.replace(re, (m, ...a) => { const i = a[a.length - 2], n = m.replace(/ /g, ""), c = who(n, i); if (c === null) return m; hits.push({ i, n, c }); return "\u0001".repeat(m.length); }); };
+      rest = rest.replace(/\+ ?\d[\d ()\/-]{6,}/g, (m) => "\u0001".repeat(m.length));   // phone numbers
+      take(/\b1Z(?: ?[0-9A-Z]){16}\b/g, () => "UPS");
+      take(/\bJ(?:JD|VGL)(?: ?\d){8,20}\b/g, () => "DHL");
+      take(/\b[A-Z]{2} ?\d{3} ?\d{3} ?\d{3} ?[A-Z]{2}\b/g, (n) => (n.endsWith("AT") ? "POST" : n.endsWith("DE") ? "DHL" : ""));
+      take(/\b(?=[A-Z0-9]{0,7}\d)(?=[A-Z0-9]{0,7}[A-Z])[A-Z0-9]{8}\b/g, (n, i) => (say(i) === "GLS" || line.trim() === n ? "GLS" : null));
+      const digits = (n, i) => {
+        if (![10, 11, 12, 14, 15, 20, 22].includes(n.length)) return null;
+        const k = say(i);
+        if (!k && n.length < 12 && n[0] === "0") return null;                      // looks like a phone number
+        return n.startsWith("00340") && n.length === 20 ? "DHL" : k || (only.length === 1 ? only[0] : byLength(n));
+      };
+      const L = "(?<![\\dA-Z+.\\/:-])", R = "(?![\\dA-Z]|[.\\/:-]\\d)";
+      take(new RegExp(L + "\\d{10,22}" + R, "g"), digits);
+      take(new RegExp(L + "\\d{2,}(?: \\d{1,})+" + R, "g"), digits);               // printed in groups, e.g. 0034 0434 …
+      out.push(...hits.sort((a, b) => a.i - b.i));
+    });
+    const seen = new Set();
+    return out.filter((h) => !seen.has(h.n) && seen.add(h.n)).slice(0, 50).map((h) => ({ n: h.n, c: h.n in trackPick ? trackPick[h.n] : h.c }));
+  }
+  const trackText = (t) => (t.c ? CARRIERS[t.c].name + " " : "") + t.n;
+  const trackUrl = (t) => (t.c ? CARRIERS[t.c].url + encodeURIComponent(t.n) : "");
+  function listTracks() {
+    const v = $("trkIn").value; tracks = parseTracks(v);
+    const box = $("trkList"); box.textContent = "";
+    tracks.forEach((t) => {
+      const row = document.createElement("div"); row.className = "trk-row";
+      const num = document.createElement("span"); num.className = "trk-num"; num.textContent = t.n;
+      const s = document.createElement("select"); s.setAttribute("aria-label", `Paketdienst ${t.n}`);
+      s.add(new Option("Paketdienst wählen", "")); Object.keys(CARRIERS).forEach((k) => s.add(new Option(CARRIERS[k].name, k))); s.value = t.c;
+      const a = document.createElement("a"); a.className = "trk-open"; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Verfolgen ↗";
+      const link = () => { if (t.c) a.href = trackUrl(t); else a.removeAttribute("href"); a.classList.toggle("off", !t.c); };
+      link();
+      s.addEventListener("change", () => { t.c = trackPick[t.n] = s.value; link(); });
+      const b = document.createElement("button"); b.type = "button"; b.className = "trk-add"; b.textContent = "+"; b.title = "Auf das Foto setzen"; b.setAttribute("aria-label", `Auf das Foto setzen ${t.n}`);
+      b.addEventListener("click", () => addTrack(t));
+      row.append(num, b, s, a); box.appendChild(row);
+    });
+    $("trkNote").textContent = !v.trim() ? "" : tracks.length ? "" : "Keine Sendungsnummer gefunden";
+    $("trkNote").hidden = !$("trkNote").textContent;
+    $("trkFoot").hidden = !v.trim(); $("trkCopy").hidden = !tracks.length;
+  }
+  function addTrack(t) {
+    if (!img) { toast("Bitte zuerst ein Foto öffnen"); return; }
+    if (cropMode) exitCrop();
+    const v = outRect(); placeText(trackText(t), v.x, v.y + v.h - 40 * base, null, -1);
+  }
+  function syncTrackChips() {
+    const box = $("trkChips"); box.textContent = ""; box.hidden = !tracks.length;
+    tracks.slice(0, 6).forEach((t) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = trackText(t);
+      b.addEventListener("mousedown", (e) => e.preventDefault()); b.addEventListener("click", () => insertText(trackText(t), true)); box.appendChild(b);
+    });
+  }
+  $("trkIn").addEventListener("input", listTracks);
+  $("trkClear").addEventListener("click", () => { $("trkIn").value = ""; listTracks(); $("trkIn").focus(); });
+  $("trkCopy").addEventListener("click", async () => {
+    const s = tracks.map((t) => trackText(t) + (t.c ? "\n" + trackUrl(t) : "")).join("\n\n");
+    try { await navigator.clipboard.writeText(s); toast("Nummern und Links kopiert"); } catch { toast("Kopieren nicht möglich, bitte „Verfolgen“ nutzen"); }
+  });
+  $("trkLoad").addEventListener("click", () => $("trkFile").click());
+  $("trkFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (f.size > 2e6) { toast("Datei zu groß"); return; }
+    const buf = new Uint8Array(await f.arrayBuffer());
+    const enc = buf[0] === 0xff && buf[1] === 0xfe ? "utf-16le" : "utf-8";       // Excel's "Unicode text" is UTF-16
+    const txt = new TextDecoder(enc).decode(buf), old = $("trkIn").value.trim();
+    if (!parseTracks(txt).length) { toast("Keine Sendungsnummer gefunden"); return; }
+    $("trkIn").value = (old ? old + "\n" : "") + txt.trim(); listTracks();
+  });
+
   // ---------- history ----------
   const snap = () => JSON.stringify({ a: anns.map(({ _lb, ...a }) => a), c: crop, r: rot });
-  function restore(s) { const o = JSON.parse(s); if ((o.r || 0) !== rot) applyRot(o.r || 0); anns = o.a; crop = o.c; fit(); updateOutMeta(); }
+  function restore(s) { const o = JSON.parse(s), r0 = rot; if ((o.r || 0) !== rot) applyRot(o.r || 0); const moved = (o.r || 0) !== r0 || JSON.stringify(crop) !== JSON.stringify(o.c); anns = o.a; crop = o.c; fit(); updateOutMeta(); if (moved) detect(); }
 
   // ---------- rotate the photo in 90° steps; labels and crop turn with it ----------
   function applyRot(r) {
@@ -593,7 +963,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
     });
     if (crop) crop = turnRect(crop, dir, w, h);
     applyRot(rot + dir);
-    pushHist(before); fit(); updateOutMeta();
+    pushHist(before); fit(); updateOutMeta(); detect();
   }
   $("rotL").addEventListener("click", () => rotBy(-1));
   $("rotR").addEventListener("click", () => rotBy(1));
@@ -661,6 +1031,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
     cv.setPointerCapture(e.pointerId);
     const p = toImg(e), before = snap();
     if (cropMode) { cropDown(p); return; }
+    if (picking) { pickWhite(p); return; }
     if (onHandle(p)) {
       const a = anns[sel], n = norm(a); Object.assign(a, n);
       drag = { mode: "resize", before, start: p, moved: false };
@@ -673,6 +1044,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
       hidePop(); render(); return;
     }
     sel = -1; hidePop();
+    if (tool === "color") { e.preventDefault(); setTimeout(() => pickColor(p), 0); return; }
     if (tool === "none") {
       anns.push(newAnn({ shape: "none", x: p.x, y: p.y, w: 0, h: 0 }));
       sel = anns.length - 1; render(); pushHist(before); drag = null;
@@ -688,7 +1060,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
     const p = toImg(e);
     if (cropMode) { cropMove(p); return; }
     if (!drag) {
-      cv.style.cursor = onHandle(p) ? "nwse-resize" : hit(p) >= 0 ? "move" : tool === "none" ? "text" : "crosshair";
+      cv.style.cursor = picking ? "crosshair" : onHandle(p) ? "nwse-resize" : hit(p) >= 0 ? "move" : tool === "none" ? "text" : "crosshair";
       return;
     }
     const a = anns[sel], dx = p.x - drag.start.x, dy = p.y - drag.start.y;
@@ -733,7 +1105,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
     const a = anns[sel];
     popBefore = isNew ? null : snap();
     $("labelText").value = a.text || "";
-    syncPop(); pop.hidden = false; pop.scrollTop = 0;
+    syncPop(); syncColorChip(); syncTrackChips(); pop.hidden = false; pop.scrollTop = 0;
     // new shape: start typing right away; existing shape: keep focus off the text box so the Delete key removes it
     if (isNew) { $("labelText").focus(); $("labelText").select(); } else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
@@ -936,7 +1308,8 @@ canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.
     if ((e.ctrlKey || e.metaKey) && k === "z" && !typing) { e.preventDefault(); undo(); return; }
     if (typing) return;
     if ((e.key === "Delete" || e.key === "Backspace") && sel >= 0) { e.preventDefault(); $("delBtn").click(); }
-    if (e.key === "Escape") done();
+    if (e.key === "Escape") { if (picking) { picking = false; listColors(); } done(); }
+    if (e.key === "i" || e.key === "I") setTool("color");
     if (e.key === "b" || e.key === "B") setTool("rect");
     if (e.key === "c" || e.key === "C") setTool("ellipse");
     if (e.key === "t" || e.key === "T") setTool("none");

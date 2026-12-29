@@ -257,6 +257,8 @@ section{padding:44px 0}
 @media(max-width:700px){.cs-hero{padding:32px 0 28px}.cs-hero-shots{grid-template-columns:1fr}.cs-hero-shots figure:last-child{display:block}.cs-card{padding:22px 18px}.cs-layout{padding-top:20px}.cs-body{gap:26px}.cs-principle{flex-direction:column;align-items:flex-start;gap:8px}.cs-meta li{border:0;margin:0 14px 0 0;padding:0}}
 /* 案例頁變體：單張／兩張 hero 截圖；首頁作品卡 */
 .cs-hero-one{grid-template-columns:minmax(0,1fr)}.cs-hero-one img{max-height:520px;object-fit:cover;object-position:top}
+.cs-hero-one.full img{max-height:none}
+.cs-hero .actions{display:flex;gap:12px;flex-wrap:wrap}
 .cs-hero-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
 .work-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-width:0}
