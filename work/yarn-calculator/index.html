@@ -25,12 +25,21 @@
 </script>
 <style>
 :root{
-  --ink:#221710; --ink2:#5c4a3a; --paper:#f4eee3; --panel:#fffdf8; --line:#e2d7c3;
-  --amber:#b8853f; --amber-soft:#f3e6cf;
-  --warp:#3e5d7d; --warp-bg:#eef2f7; --weft:#a14e3c; --weft-bg:#f8efeb;
-  --ok:#3e7350; --ok-bg:#e9f1ea; --warn:#a8401f; --warn-bg:#fbeeda;
-  --mono:"Consolas","SF Mono",ui-monospace,monospace;
+  /* Same palette as the care-label composer, light and dark */
+  --ink:#15202c; --ink2:#5a6676; --paper:#eceff3; --panel:#fbfcfd; --line:#d2d8e0;
+  --amber:#2c49c9; --amber-soft:#e3e8fb;
+  --warp:#2f5f8f; --warp-bg:#e9f1f8; --weft:#a14e3c; --weft-bg:#f8efeb;
+  --ok:#2f6b45; --ok-bg:#e6f2ea; --warn:#a8401f; --warn-bg:#fbeee6;
+  --sum:#f1f4f8; --total:#e4e7ec; --btn:#2c49c9; --btn-ink:#fff; --grid:rgba(44,73,201,.05);
+  --mono:"Consolas","SF Mono",ui-monospace,monospace; color-scheme:light dark;
 }
+@media (prefers-color-scheme:dark){:root{
+  --ink:#e5e9ef; --ink2:#97a2b0; --paper:#11151b; --panel:#181e26; --line:#2b3440;
+  --amber:#8197ff; --amber-soft:#232c48;
+  --warp:#8fc4ff; --warp-bg:#17273a; --weft:#f3ab98; --weft-bg:#2c2329;
+  --ok:#7fd8a4; --ok-bg:#15291f; --warn:#ff9f87; --warn-bg:#35241f;
+  --sum:#1e2630; --total:#26303c; --btn:#8197ff; --btn-ink:#11151b; --grid:rgba(129,151,255,.06);
+}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 20px 60px}
 .wrap{max-width:1240px;margin:0 auto}
@@ -43,18 +52,18 @@ h1 .x{color:var(--amber)}
 .linkbtn{background:none;border:none;color:var(--warp);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0}
 /* dropzone — woven texture is the signature */
 #drop{position:relative;border:2px dashed var(--amber);border-radius:6px;background:
-  repeating-linear-gradient(0deg,rgba(62,93,125,.05) 0 2px,transparent 2px 9px),
-  repeating-linear-gradient(90deg,rgba(161,78,60,.05) 0 2px,transparent 2px 9px),var(--panel);
+  repeating-linear-gradient(0deg,var(--grid) 0 2px,transparent 2px 9px),
+  repeating-linear-gradient(90deg,var(--grid) 0 2px,transparent 2px 9px),var(--panel);
   padding:46px 24px;text-align:center;cursor:pointer;transition:border-color .15s, background-color .15s}
-#drop.over{border-color:var(--warp);background-color:#f2f5f9}
+#drop.over{border-color:var(--warp);background-color:var(--amber-soft)}
 #drop h2{font-family:Georgia,serif;font-weight:500;font-size:20px;margin-bottom:6px}
 #drop p{color:var(--ink2);font-size:13.5px}
 #drop .zh{font-size:12.5px;color:var(--ink2);opacity:.75;margin-top:4px}
 .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:14px 0 6px}
 .controls label{font-size:13px;color:var(--ink2)}
 .controls input[type=text]{font:14px var(--mono);border:1px solid var(--line);background:var(--panel);padding:6px 9px;border-radius:4px;width:110px}
-button.primary{background:var(--ink);color:var(--paper);border:none;padding:9px 18px;border-radius:4px;font-size:14px;cursor:pointer}
-button.primary:hover{background:#3a2a1c}
+button.primary{background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);padding:9px 18px;border-radius:4px;font-size:14px;cursor:pointer}
+button.primary:hover{filter:brightness(1.1)}
 button.primary:disabled{opacity:.4;cursor:default}
 /* stamp banner */
 #stamp{display:none;margin:22px 0;border:1.5px solid;border-radius:6px;padding:14px 18px;gap:18px;align-items:center}
@@ -82,26 +91,78 @@ td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabu
 .gK{background:var(--warp-bg)} .gS{background:var(--weft-bg)}
 th.gK{color:var(--warp)} th.gS{color:var(--weft)}
 td .yarn{font-family:var(--mono)}
-tr.sum td{font-weight:700;border-top:1.5px solid var(--ink2);background:#f7f2e7}
+tr.sum td{font-weight:700;border-top:1.5px solid var(--ink2);background:var(--sum)}
 tr.grp td{font-family:Georgia,serif;font-size:14.5px;font-weight:600;background:var(--amber-soft);border-bottom:1px solid var(--amber)}
 tr.flag td{background:var(--warn-bg)}
-tr.total td{font-weight:700;font-size:14px;border-top:2.5px double var(--ink);background:#f3ecdd}
+tr.total td{font-weight:700;font-size:14px;border-top:2.5px double var(--ink);background:var(--total)}
 .bar{display:inline-block;height:9px;background:var(--amber);border-radius:2px;vertical-align:middle;margin-right:7px;min-width:2px}
 .src{color:var(--ink2);font-size:11.5px}
 .hint{color:var(--ink2);font-size:12.5px;margin:10px 2px}
 .kbadge{display:inline-block;font-size:11px;border-radius:3px;padding:1px 7px;margin-right:6px;font-weight:600}
 .kbadge.e{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
-.kbadge.i{background:var(--amber-soft);color:#7a5a22;border:1px solid var(--amber)}
+.kbadge.i{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
 #exportBar{display:none;margin:16px 0 4px;gap:12px;align-items:center}
 #exportBar.show{display:flex}
 #err{display:none;margin:16px 0;padding:12px 16px;border:1.5px solid var(--warn);background:var(--warn-bg);border-radius:6px;font-size:13.5px}
 footer{margin-top:34px;color:var(--ink2);font-size:12px;border-top:1px solid var(--line);padding-top:10px}
 @media (max-width:700px){ h1{font-size:24px} .chip{margin-left:0} td,th{padding:5px 7px} }
-.pf-bar{display:flex;justify-content:space-between;align-items:center;font:12px/1.4 system-ui,sans-serif;background:#e9e2d4;color:#5c4a3a;padding:8px 16px;margin:0 0 6px}.pf-bar a{color:#5c4a3a;text-decoration:none}.pf-bar a:hover{text-decoration:underline}.demo-note{margin:10px 0 0;font-size:13px;color:#5c4a3a}.demo-note .linkbtn{display:inline;padding:0 2px}
+.pf-bar{display:flex;justify-content:space-between;align-items:center;font:12px/1.4 system-ui,sans-serif;background:var(--total);color:var(--ink2);padding:8px 16px;margin:0 0 6px}.pf-bar a{color:var(--ink2);text-decoration:none}.pf-bar a:hover{text-decoration:underline}.demo-note{margin:10px 0 0;font-size:13px;color:var(--ink2)}.demo-note .linkbtn{display:inline;padding:0 2px}
+/* ---- 2026-12-29 interface pass ---- */
+[hidden]{display:none!important}
+body{padding-top:0}
+.pf-bar{margin:0 -20px 22px}
+.wrap{max-width:1360px}
+.chip{gap:4px 8px;flex-wrap:wrap}
+.linkbtn{font-family:inherit;min-height:28px}
+:is(button,a,input,summary,.pane):focus-visible{outline:2px solid var(--warp);outline-offset:2px}
+#drop{padding:30px 24px}
+.acts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+button.primary,button.ghost{min-height:42px;font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif}
+button.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--ink2);border-radius:4px;padding:9px 18px;cursor:pointer}
+button.ghost:hover{background:var(--amber-soft)}
+#drop.small{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 18px;text-align:left}
+#drop.small h2{font-size:16px;margin:0;flex:1 1 280px}
+#drop.small .long{display:none}
+#drop.small .acts,#drop.small .demo-note{margin:0}
+#drop.small #btnDemo{background:var(--panel);color:var(--ink);border:1px solid var(--ink2)}
+.guide{margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:13.5px}
+.guide summary{padding:10px 16px;cursor:pointer;font-weight:600}
+.guide .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:2px 16px 12px}
+.guide p{margin:0 0 8px}
+.controls input[type=text]{min-height:36px;border-color:var(--ink2)}
+#stamp{margin:16px 0}
+#stamp .info{flex:1;min-width:0}
+#stamp .info .row2{font-size:13.5px;color:var(--ink)}
+#stamp .seal span{font-size:8px;letter-spacing:.4px}
+#stamp .ghost{flex:none}
+.pane:empty{display:none!important}
+.tab{min-height:44px;white-space:nowrap}
+td,th{padding-inline:8px}
+th{letter-spacing:.3px}
+@media (max-width:1420px){td,th{padding-inline:5px}th{font-size:10.5px;letter-spacing:0}}
+td.miss{color:var(--warn);font-weight:600}
+@media (max-width:700px){
+  .pf-bar{margin-bottom:14px}
+  #drop h2{font-size:18px}
+  .guide .cols{grid-template-columns:1fr}
+  #stamp.ok,#stamp.bad{flex-wrap:wrap;gap:10px 14px;padding:12px}
+  #stamp .seal{width:62px;height:62px}
+  #stamp .info{flex:1 1 200px}
+  #stamp .ghost{width:100%}
+  .tab{flex:1;padding:9px 4px}
+  .linkbtn{min-height:44px}
+  .controls input[type=text]{min-height:44px;font-size:16px}
+  #exportBar{flex-wrap:wrap}
+  #btnXlsx{width:100%}
+  #pPos th:first-child,#pPos tr:not(.grp) td:first-child,#pGarn th:first-child,#pGarn td:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line)}
+  #pPos tr.flag td:first-child{background:var(--warn-bg)}
+  #pPos tr.sum td:first-child,#pGarn tr.total td:first-child,#pPos tr.total td:first-child{background:var(--total)}
+  #pKtrl td{white-space:normal} #pKtrl td:last-child{min-width:190px}
+}
 </style>
 </head>
 <body>
-<div class="pf-bar"><span>Garnbedarf-Rechner · Portfolio-Demo</span><a href="../../index.html">← 作品集</a></div>
+<div class="pf-bar"><span>Garnbedarf-Rechner · Portfolio-Demo</span><a href="../../index.html">← Portfolio</a></div>
 <div class="wrap">
 <header>
   <h1>Garn<span class="x">·</span>Bedarf</h1>
@@ -113,11 +174,26 @@ footer{margin-top:34px;color:var(--ink2);font-size:12px;border-top:1px solid var
 </header>
 
 <div id="drop">
-  <h2>Alles hier ablegen — Bestellung (PDF), Artikel-Stamm, Farbstamm</h2>
-  <p>Die Dateiart wird automatisch erkannt. Stammdaten werden <b>zusammengeführt</b>, nicht überschrieben. Wie viele Kett- und Schussgarne ein Artikel hat, bestimmt allein der Artikel-Stamm.</p>
-  <p class="demo-note"><b>Portfolio-Demo:</b> Die eingebetteten Stammdaten (4 Artikel, 10 Dessins) sind frei erfunden. <button type="button" class="linkbtn" id="btnDemo">Demo-Bestellung laden</button> oder <a class="linkbtn" href="Demo-Bestellung.pdf" download>Demo-PDF herunterladen</a> und hier ablegen.</p>
-  <input type="file" id="pdfFile" accept=".pdf,.xlsx" multiple hidden>
+  <h2>Bestellung (PDF), Artikel-Stamm und Farbstamm hier ablegen</h2>
+  <p class="long">Die Dateiart wird automatisch erkannt. Stammdaten werden <b>zusammengeführt</b>, nicht überschrieben.</p>
+  <div class="acts"><button type="button" class="primary" id="btnDemo">Demo-Bestellung laden</button><button type="button" class="ghost" id="btnPick">Dateien auswählen</button></div>
+  <p class="demo-note"><b>Portfolio-Demo:</b> alle Stammdaten sind frei erfunden. <a class="linkbtn" href="Demo-Bestellung.pdf" download>Demo-PDF herunterladen</a></p>
+  <input type="file" id="pdfFile" accept=".pdf,.xlsx,.xls" multiple hidden>
 </div>
+
+<details class="guide">
+  <summary>中文說明 · English guide</summary>
+  <div class="cols">
+    <div lang="zh-Hant"><p>把客戶訂單 PDF 換算成每支紗要買幾公斤。按「Demo-Bestellung laden」載入虛構訂單，或把自己的 PDF 和 Excel 主檔拖進來。</p>
+      <p><b>Positionen</b> 每個訂單位置的件數與用紗，<b>Garnsummen</b> 每支紗的總公斤，<b>Kontrolle</b> 需要確認的問題。</p>
+      <p>Kette 經紗 · Schuß 緯紗 · Dessin／Farbe 色號 · Stk 件數 · Stk.L. 每件長度 · Gew./Stk. 每件重量 · Artikel-Stamm 品項主檔 · Farbstamm 色號主檔</p>
+      <p>有幾支紗只看品項主檔；缺的係數和紗線不會自動補。</p></div>
+    <div lang="en"><p>Turns a customer order PDF into the kilograms needed of each yarn. Press “Demo-Bestellung laden” for a fictional order, or drop your own PDF and Excel master files.</p>
+      <p><b>Positionen</b> pieces and yarn per order line, <b>Garnsummen</b> total kilograms per yarn, <b>Kontrolle</b> points to check.</p>
+      <p>Kette warp · Schuß weft · Dessin/Farbe colour code · Stk pieces · Stk.L. length per piece · Gew./Stk. weight per piece · Artikel-Stamm article master · Farbstamm colour master</p>
+      <p>Only the article master decides how many yarns there are; missing factors and yarns are never filled in.</p></div>
+  </div>
+</details>
 
 <div class="controls">
   <label>Interne Auftrag-Nr.: <input type="text" id="auftrag" placeholder="z. B. 176"></label>
@@ -129,20 +205,21 @@ footer{margin-top:34px;color:var(--ink2);font-size:12px;border-top:1px solid var
 
 <div id="stamp"><div class="seal"><b id="sealPos"></b><span>Positionen</span></div>
   <div class="info"><div id="stampLine1"></div><div class="row2" id="stampLine2"></div></div>
+  <button type="button" class="ghost" id="toKtrl">Kontrolle öffnen</button>
 </div>
 
-<div class="tabs" id="tabs">
-  <button class="tab act" data-p="pPos">Positionen <span class="n" id="nPos"></span></button>
-  <button class="tab" data-p="pGarn">Garnsummen <span class="n" id="nGarn"></span></button>
-  <button class="tab" data-p="pKtrl">Kontrolle <span class="n" id="nKtrl"></span></button>
+<div class="tabs" id="tabs" role="tablist">
+  <button class="tab act" role="tab" aria-selected="true" data-p="pPos">Positionen <span class="n" id="nPos"></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="pGarn">Garnsummen <span class="n" id="nGarn"></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-p="pKtrl">Kontrolle <span class="n" id="nKtrl"></span></button>
 </div>
-<div class="pane act" id="pPos"></div>
-<div class="pane" id="pGarn"></div>
-<div class="pane" id="pKtrl"></div>
+<div class="pane act" id="pPos" role="tabpanel" tabindex="0"></div>
+<div class="pane" id="pGarn" role="tabpanel" tabindex="0"></div>
+<div class="pane" id="pKtrl" role="tabpanel" tabindex="0"></div>
 
 <div id="exportBar">
   <button class="primary" id="btnXlsx">Als Excel exportieren (.xlsx)</button>
-  <span class="hint">3 Blätter: Positionen · Garnsummen · Kontrolle</span>
+  <span class="hint">4 Blätter: Positionen · Garnsummen · Kontrolle · Stammdaten</span>
 </div>
 
 <footer>Stk = bestellte Meter ÷ Stk.L. · kg = Gew./Stk. × Stk — beides artikelgenau aus dem Artikel-Stamm.<br>
@@ -313,7 +390,7 @@ function parseFarbstammWB(wb) {
           if (lab === 'A') wA = nv; else if (lab === 'B') wB = nv;
           else if (lab === 'H') wH = nv; else if (lab === 'J') wJ = nv;
         }
-        if (wA && kette && !reg[kette]) reg[kette] = [wA, wB || wA];
+        if (wA && kette && !reg[kette]) reg[kette] = [wA, wB];
         local[code] = { kette, wA, wB, wH, wJ };
       }
     }
@@ -321,8 +398,7 @@ function parseFarbstammWB(wb) {
       const d = local[code];
       let A = d.wA, B = d.wB;
       if (!A && d.kette && reg[d.kette]) { A = reg[d.kette][0]; B = reg[d.kette][1]; }
-      if (!B) B = A;
-      const H = d.wH, J = d.wJ || d.wH;
+      const H = d.wH, J = d.wJ;   // leer bleibt leer; die Übernahme von A bzw. H macht compute()
       if (A && H) out[art + '|' + code] = [A, B, H, J];
     }
   }
@@ -342,8 +418,8 @@ async function loadMaster(f) {
     for (const a in neu) {
       const alt = ARTM[a];
       if (alt) {
-        for (const feld of ['kA', 'kB', 'sH', 'sJ']) {
-          if (Math.abs((alt[feld] || 0) - neu[a][feld]) > 0.005)
+        for (const feld of ['kA', 'kB', 'sH', 'sJ', 'div']) {
+          if (Math.abs((alt[feld] || 0) - (neu[a][feld] || 0)) > 0.005)
             KONFLIKTE.push({ art: a, feld, alt: alt[feld], neu: neu[a][feld], altQ: alt.q });
         }
       }
@@ -472,7 +548,9 @@ function compute(positions) {
         { role: 'S', f: am.sH, n: y[2] },
         { role: 'S', f: am.sJ, n: y[3] || y[2] }
       ];
-      r.yarns = slots.filter(s => s.f && s.n).map(s => ({ role: s.role, n: s.n, kg: s.f * stk }));
+      // Jeder Platz bleibt an seiner Stelle (Kette 1, Kette 2, Schuß 1, Schuß 2); ohne Faktor bleibt er leer.
+      r.slots = slots.map(s => (s.f && s.n) ? { role: s.role, n: s.n, kg: s.f * stk } : null);
+      r.yarns = r.slots.filter(Boolean);
       const pid = p.posId || p.pos;
       for (const g of r.yarns) {
         sums[g.n] = sums[g.n] || { K: 0, S: 0, posK: new Set(), posS: new Set() };
@@ -514,7 +592,7 @@ function compute(positions) {
   }
   for (const k of KONFLIKTE) issues.unshift({
     pos: '—', best: '', art: k.art, farbe: '—', typ: 'i',
-    txt: 'Faktor ' + k.feld + ': Datei sagt ' + deN(k.neu, 3) +
+    txt: (k.feld === 'div' ? 'Stk.L.' : 'Faktor ' + k.feld) + ': Datei sagt ' + deN(k.neu, 3) +
       ', bisher ' + deN(k.alt, 3) + ' (' + (k.altQ || 'eingebettet') +
       '). Gerechnet wird mit dem Wert aus der Datei — bitte prüfen.'
   });
@@ -580,10 +658,11 @@ function render(poList, calc, auftragLabel) {
     const sum = po.positions.reduce((s, p) => s + p.menge, 0);
     return { po, sum, ok: po.gesamt !== null && Math.abs(sum - po.gesamt) < 0.005 };
   });
-  const offen = calc.issues.filter(i => i.typ === 'e').length;
+  const offen = calc.rows.filter(r => !r.ok).length;
+  const doppelt = new Set(poList.map(po => po.bestellung || po.fileName)).size < poList.length;
   const allOk = checks.every(c => c.ok);
 
-  $('stamp').className = (allOk && !offen) ? 'ok' : 'bad';
+  $('stamp').className = (allOk && !offen && !doppelt) ? 'ok' : 'bad';
   $('sealPos').textContent = totalPos;
   $('stampLine1').innerHTML = checks.map(c =>
     '<b>' + (c.po.bestellung || c.po.fileName || '?') + '</b>: ' + c.po.positions.length +
@@ -591,17 +670,19 @@ function render(poList, calc, auftragLabel) {
     (c.ok ? '✓' : '<b style="color:var(--warn)">≠ Gesamtmenge ' +
       (c.po.gesamt === null ? '?' : deN(c.po.gesamt)) + ' !</b>')
   ).join(' &nbsp;·&nbsp; ') + (poList.length > 1 ? ' &nbsp;—&nbsp; zusammen <b>' + deN(totalM) + ' m</b>' : '');
-  $('stampLine2').textContent =
-    (auftragLabel ? 'Auftrag ' + auftragLabel + ' · ' : '') +
-    Object.keys(ARTM).length + ' Artikel · ' + Object.keys(FSM).length + ' Dessins' +
-    (offen ? ' · ' + offen + ' Position(en) ohne Stammdaten — siehe Kontrolle' : ' · alle Positionen aufgelöst');
+  $('stampLine2').textContent = [auftragLabel ? 'Auftrag ' + auftragLabel : '',
+    doppelt ? 'Bestellung doppelt geladen' : '',
+    offen ? offen + (offen === 1 ? ' Position' : ' Positionen') + ' ohne Stammdaten, nicht mitgerechnet' : 'alle Positionen aufgelöst'
+  ].filter(Boolean).join(' · ');
+  $('toKtrl').hidden = !calc.issues.length;
+  $('drop').classList.add('small');
 
   /* Positionen */
   let h = '<table><thead><tr><th>Pos</th><th>Artikel</th><th>Seite</th><th>Farbe</th><th>Farbname (Kunde)</th>' +
     '<th class="num">Meter</th><th class="num">Stk.L.</th><th class="num">Stk</th>' +
     '<th class="gK">Kette Garn-1</th><th class="gK num">kg</th><th class="gK">Kette Garn-2</th><th class="gK num">kg</th>' +
     '<th class="gS">Schuß Garn-1</th><th class="gS num">kg</th><th class="gS">Schuß Garn-2</th><th class="gS num">kg</th>' +
-    '<th>Quelle</th></tr></thead><tbody>';
+    '<th class="num">Summe kg</th></tr></thead><tbody>';
   let curArt = null, gM = 0, gKg = 0, totKg = 0;
   const grpSum = () => '<tr class="sum"><td></td><td>Summe ' + curArt +
     '</td><td colspan=3></td><td class="num">' + deN(gM) + '</td><td colspan=10></td><td class="num">' + deN(gKg, 1) + ' kg</td></tr>';
@@ -609,25 +690,26 @@ function render(poList, calc, auftragLabel) {
     if (curArt !== null && r.artikel !== curArt) { h += grpSum(); gM = 0; gKg = 0; }
     if (r.artikel !== curArt) { curArt = r.artikel; h += '<tr class="grp"><td colspan="17">' + curArt + '</td></tr>'; }
     gM += r.menge;
-    const y = r.yarns || [];
+    const y = r.slots || [];
     const cell = i => y[i] ? '<span class="yarn">' + y[i].n + '</span>' : '—';
     const kg = i => y[i] ? deN(y[i].kg, 2) : '—';
-    const rowKg = y.reduce((a, b) => a + b.kg, 0); gKg += rowKg; totKg += rowKg;
+    const rowKg = (r.yarns || []).reduce((a, b) => a + b.kg, 0); gKg += rowKg; totKg += rowKg;
     h += '<tr' + (r.ok ? '' : ' class="flag"') + '><td class="yarn">' + (r.posId || r.pos) + '</td>' +
-      '<td>' + (r.artRoh || r.artikel) + '</td><td>' + (r.seite || '') + '</td>' +
-      '<td class="yarn">' + (r.farbe || '—') + '</td><td>' + r.farbName + '</td>' +
-      '<td class="num">' + deN(r.menge) + '</td><td class="num">' + (r.ok ? r.div : '—') + '</td>' +
-      '<td class="num">' + (r.ok ? deN(r.stk, 2) : '—') + '</td>' +
-      '<td class="gK">' + cell(0) + '</td><td class="gK num">' + kg(0) + '</td>' +
-      '<td class="gK">' + cell(1) + '</td><td class="gK num">' + kg(1) + '</td>' +
-      '<td class="gS">' + cell(2) + '</td><td class="gS num">' + kg(2) + '</td>' +
-      '<td class="gS">' + cell(3) + '</td><td class="gS num">' + kg(3) + '</td>' +
-      '<td class="src">' + (r.ok ? r.src : 'STAMMDATEN FEHLEN') + '</td></tr>';
+      '<td>' + r.artikel + '</td><td>' + (r.seite || '') + '</td>' +
+      '<td class="yarn"' + (r.ok ? ' title="Quelle: ' + r.src + '"' : '') + '>' + (r.farbe || '—') + '</td><td>' + r.farbName + '</td>' +
+      '<td class="num">' + deN(r.menge) + '</td>' +
+      (r.ok
+        ? '<td class="num">' + r.div + (ARTM[r.artikel].div ? '' : '<b title="Kein Stk.L. im Artikel-Stamm — Vorgabe verwendet">*</b>') + '</td>' +
+          '<td class="num">' + deN(r.stk, 2) + '</td>' +
+          [0, 1, 2, 3].map(i => { const g = i < 2 ? 'gK' : 'gS'; return '<td class="' + g + '">' + cell(i) + '</td><td class="' + g + ' num">' + kg(i) + '</td>'; }).join('') +
+          '<td class="num"><b>' + deN(rowKg, 2) + '</b></td>'
+        : '<td colspan="11" class="miss">Stammdaten fehlen — nicht mitgerechnet, siehe Kontrolle</td>') + '</tr>';
   }
   h += grpSum();
   h += '<tr class="total"><td></td><td>GESAMT</td><td colspan=3></td><td class="num">' + deN(totalM) +
     ' m</td><td colspan=10></td><td class="num">' + deN(totKg, 1) + ' kg</td></tr>';
-  $('pPos').innerHTML = h + '</tbody></table>';
+  $('pPos').innerHTML = h + '</tbody></table>' +
+    (calc.rows.some(r => r.ok && !ARTM[r.artikel].div) ? '<p class="hint" style="padding:0 10px">* Kein Stk.L. im Artikel-Stamm: gerechnet mit der Vorgabe ' + DIVSTD + '.</p>' : '');
 
   /* Garnsummen */
   const entries = garnRows(calc.sums);
@@ -714,8 +796,8 @@ async function exportXlsx() {
       g.getCell(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: C.amber } };
       g.getCell(1).font = { name: 'Arial', bold: true, size: 11 };
     }
-    const y = r0.yarns || [];
-    const kg = y.reduce((a, b) => a + b.kg, 0);
+    const y = r0.slots || [];
+    const kg = (r0.yarns || []).reduce((a, b) => a + b.kg, 0);
     gM += r0.menge; totM += r0.menge; gKg += kg; totKg += kg;
     const row = ws.addRow([r0.posId || r0.pos, r0.best || '', auftragLabel || r0.auftrag || '',
       r0.artRoh || r0.artikel, r0.seite || '', r0.farbe || '', r0.farbName,
@@ -825,20 +907,22 @@ async function exportXlsx() {
    =================================================================== */
 
 const drop = $('drop');
-drop.addEventListener('click', e => { if (e.target.closest('.demo-note')) return; $('pdfFile').click(); });
+drop.addEventListener('click', e => { if (e.target.closest('.demo-note, a, button')) return; $('pdfFile').click(); });
 drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
 drop.addEventListener('dragleave', () => drop.classList.remove('over'));
 drop.addEventListener('drop', e => {
   e.preventDefault(); drop.classList.remove('over');
   if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
 });
-$('pdfFile').addEventListener('change', e => { if (e.target.files.length) handleFiles(e.target.files); });
-$('fsFile').addEventListener('change', e => { if (e.target.files.length) handleFiles(e.target.files); });
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('act'));
-  document.querySelectorAll('.pane').forEach(x => x.classList.remove('act'));
-  t.classList.add('act'); $(t.dataset.p).classList.add('act');
-}));
+$('pdfFile').addEventListener('change', async e => { if (e.target.files.length) await handleFiles(e.target.files); e.target.value = ''; });
+$('fsFile').addEventListener('change', async e => { if (e.target.files.length) await handleFiles(e.target.files); e.target.value = ''; });
+function openTab(t) {
+  document.querySelectorAll('.tab').forEach(x => { x.classList.toggle('act', x === t); x.setAttribute('aria-selected', String(x === t)); });
+  document.querySelectorAll('.pane').forEach(x => x.classList.toggle('act', x.id === t.dataset.p));
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => openTab(t)));
+$('toKtrl').addEventListener('click', () => { openTab(document.querySelector('[data-p=pKtrl]')); $('tabs').scrollIntoView({ block: 'start' }); });
+$('btnPick').addEventListener('click', e => { e.stopPropagation(); $('pdfFile').click(); });
 $('btnXlsx').addEventListener('click', exportXlsx);
 const DEMO_LINES = ["Bestellung: 260042","Auftrag: 7731","Lieferdatum: 2027-02-15","1 M260001 Schwarz 600,00 m 4.800,00 EUR","Artikel-Nr.: DM4101, Leinen 160 g","Farbe: 1011 RE","2 M260002 Natur 450,00 m 3.600,00 EUR","Artikel-Nr.: DM4101, Leinen 160 g","Farbe: 1395","3 M260003 Indigo 500,00 m 4.250,00 EUR","Artikel-Nr.: DM4102 LINKE SEITE, Leinen 150 g","Farbe: 1395 LI","ACHTUNG: original Fadenlauf beachten","4 M260004 Weiss 300,00 m 2.100,00 EUR","Artikel-Nr.: DM4205, Halbleinen 240 g","Farbe: 78","5 M260005 Sand 400,00 m 2.960,00 EUR","Artikel-Nr.: DM4310, Baumwolle 120 g","Farbe: 201","6 M260006 Muster 0,50 m 4,50 EUR","Artikel-Nr.: DM4101, Leinen 160 g","Farbe: 2630","7 M260007 Rot 250,00 m 2.125,00 EUR","Artikel-Nr.: DM4102, Leinen 150 g","Farbe: 2630","Gesamtmenge: 2.500,50 m"];
 $('btnDemo').addEventListener('click', e => {

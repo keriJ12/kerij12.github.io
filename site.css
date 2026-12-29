@@ -436,3 +436,47 @@ h1,h2,h3,.logo{font-family:var(--display)}
  .tile.small .body{padding:22px}.tile.small h3{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.ftag,.pan .inner{animation:none}.tile,.tile .shot img{transition:none}}
+
+/* 首頁：經歷區塊（2026-12-29） */
+.xp-intro{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:520px}
+.xp-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
+.xp-job{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+.xp-date{font:500 12px/1.9 var(--mono);color:var(--blue)}
+.xp-job h3{font-size:21px;margin:0 0 4px}.xp-org{margin:0 0 12px;color:var(--muted);font-size:14px}
+.xp-job ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}.xp-job li{margin-bottom:8px}.xp-job li::marker{color:var(--blue)}
+.xp-side{display:grid;gap:24px}.xp-side h3{font-size:16px;margin:0 0 10px;color:var(--blue)}
+.xp-side ul{list-style:none;margin:0;padding:0;font-size:14px}.xp-side li{margin-bottom:10px}.xp-side li:last-child{margin-bottom:0}.xp-side small{display:block;color:var(--muted);font-size:13px}
+@media(max-width:1000px){.xp-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:700px){.xp-job{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 0}}
+
+/* 首頁：關於我三項能力（2026-12-29） */
+.ab-list{margin:22px 0;display:grid}.ab-list>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}.ab-list>div:last-child{border-bottom:1px solid var(--line)}
+.ab-list dt{font-weight:700;color:var(--blue)}.ab-list dd{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:700px){.ab-list>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* 首頁：核心能力（2026-12-29） */
+.st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.st-grid article{border-top:1px solid var(--line);padding:22px 0 26px}.st-grid h3{font-size:20px;margin:0 0 8px}.st-grid p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:1000px){.st-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.st-grid{grid-template-columns:minmax(0,1fr)}.st-grid article{padding:18px 0 20px}}
+
+/* 首頁：首屏小標、手機選單、手機小遊戲卡縮小（2026-12-29） */
+.chip.role{letter-spacing:.04em;text-transform:none;line-height:1.5}.chip.role i{flex:none}
+.m-menu{display:none;position:relative}
+.m-menu summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600}
+.m-menu summary::-webkit-details-marker{display:none}
+.m-menu summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.m-menu[open] summary{border-color:var(--blue);color:var(--blue)}
+.m-menu>div{position:absolute;right:0;top:calc(100% + 8px);width:220px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.m-menu>div a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:9px;font-size:16px}
+.m-menu>div a:hover,.m-menu>div a:focus-visible{background:var(--blue-soft)}
+.m-menu>div a:last-child{color:var(--blue);font-weight:600}
+@media(max-width:700px){
+ .m-menu{display:block}
+ .site-header:has(.m-menu) .site-nav{margin-left:auto}.site-header:has(.m-menu) .lang-switch{display:flex;align-items:center;min-height:44px;padding:0 14px}
+ .hero.v2 .actions{gap:10px}.hero.v2 .actions .btn{padding:0 17px}
+ .playground .work-card:not(.wide){flex-direction:row}
+ .playground .work-card:not(.wide) .media.portrait{width:36%;flex:none;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);position:relative}
+ .playground .work-card:not(.wide) .media.portrait img{position:absolute;inset:0}
+ .playground .work-card:not(.wide) .body{min-width:0;padding:16px}
+}

@@ -2,264 +2,219 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>布樣標註工具</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
-<style>img { max-width: 100%; }</style>
 <style>
-/* Layout: one-screen workbench — slim toolbar on top, photo fills the rest, a small card pops up next to whatever you just drew. */
+/* 版面：左側工具列、中間照片、右側固定面板。沒選標籤時面板是輸出設定，選了標籤就換成標籤設定；手機改成上下排，面板在下方。
+   配色和洗標組合器相同（淺灰藍）；照片四周用很淡的灰藍，避免影響判斷布的顏色。 */
 :root {
-  --bg: #eef0ed;
-  --surface: #ffffff;
-  --ink: #1d221f;
-  --muted: #5c6660;
-  --line: #d3d8d3;
-  --accent: #23463a;
-  --accent-ink: #ffffff;
-  --stage: #dfe3de;
-  --focus: #2f6fd6;
-  --danger: #b3261e;
+  --bg: #eceff3; --surface: #fbfcfd; --field: #f1f4f8; --ink: #15202c; --muted: #5a6676; --line: #d2d8e0; --line-strong: #7d8999;
+  --accent: #2c49c9; --accent-ink: #ffffff; --tint: #e3e8fb; --stage: #dfe3e8; --focus: #2c49c9; --danger: #b3261e;
   --font-ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #161a18; --surface: #212724; --ink: #e8ece9; --muted: #9aa59f; --line: #36403b;
-    --accent: #8fc7ae; --accent-ink: #0f1a15; --stage: #0f1311; --focus: #7aa7ff; --danger: #ff8a80;
+    --bg: #11151b; --surface: #181e26; --field: #202833; --ink: #e5e9ef; --muted: #97a2b0; --line: #2b3440; --line-strong: #6b788a;
+    --accent: #8197ff; --accent-ink: #11151b; --tint: #232c48; --stage: #1f2329; --focus: #a9b8ff; --danger: #ff8f86;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #161a18; --surface: #212724; --ink: #e8ece9; --muted: #9aa59f; --line: #36403b;
-  --accent: #8fc7ae; --accent-ink: #0f1a15; --stage: #0f1311; --focus: #7aa7ff; --danger: #ff8a80;
+  --bg: #11151b; --surface: #181e26; --field: #202833; --ink: #e5e9ef; --muted: #97a2b0; --line: #2b3440; --line-strong: #6b788a;
+    --accent: #8197ff; --accent-ink: #11151b; --tint: #232c48; --stage: #1f2329; --focus: #a9b8ff; --danger: #ff8f86;
   color-scheme: dark;
 }
 [hidden] { display: none !important; }
-html, body { height: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
 body {
-  background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px;
-  display: flex; flex-direction: column; padding-inline: 16px; padding-block: 12px; box-sizing: border-box; gap: 10px;
-  overflow: hidden;
+  background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 14px; line-height: 1.45; overflow: hidden;
+  display: grid; height: 100dvh; grid-template: "pf pf pf" auto "bar bar bar" auto "rail stage panel" minmax(0, 1fr) / 90px minmax(0, 1fr) 336px;
 }
-button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+button, select, input { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+:is(button, input, select, summary, a):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 16px; }
-.bar-main, .bar-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
-.bar-actions { display: flex; gap: 8px; align-items: center; }
-.bar-actions .btn { white-space: nowrap; }
-.footer { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 16px; }   /* export settings + buttons, under the photo */
-.bar-sub { justify-content: flex-end; }
-.bar-sub .dl + .dl { padding-left: 12px; border-left: 1px solid var(--line); }
-.brand { font-weight: 700; font-size: 15px; margin-right: 6px; letter-spacing: .02em; }
-.group { display: flex; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
-.tool { border: 0; background: transparent; border-radius: 7px; padding: 6px 12px; display: inline-flex; align-items: center; gap: 6px; }
-.tool[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.tool:disabled { opacity: .4; cursor: default; }
-.tool svg { width: 16px; height: 16px; flex: none; }
-.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 7px 14px; display: inline-flex; gap: 6px; align-items: center; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
-.btn:disabled { opacity: .45; cursor: default; }
-.btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.pf-bar { grid-area: pf; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 16px; font-size: 12px; background: var(--bg); color: var(--muted); border-bottom: 1px solid var(--line); }
+.pf-bar a { color: var(--ink); text-decoration: none; white-space: nowrap; }
+.pf-bar a:hover { text-decoration: underline; }
+
+.bar { grid-area: bar; display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 17px; margin-right: 12px; white-space: nowrap; }
 .spacer { flex: 1; }
-.dl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.dl .cap { font-size: 12px; color: var(--muted); }
-.dl select, .dl input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
-.dl input { width: 90px; font-variant-numeric: tabular-nums; }
-.dl input.fname { width: 220px; max-width: 60vw; }
+.btn { min-height: 38px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 7px 14px; display: inline-flex; gap: 7px; align-items: center; justify-content: center; white-space: nowrap; font-weight: 500; }
+.btn svg { flex: none; width: 17px; height: 17px; }
+.btn:hover:not(:disabled) { border-color: var(--line-strong); background: var(--field); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.12); }
+.btn.soft { background: var(--tint); border-color: var(--accent); font-weight: 700; }
+.btn.quiet { border-color: transparent; background: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+
+.rail { grid-area: rail; display: flex; flex-direction: column; gap: 4px; padding: 10px 8px; background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; }
+.tool { position: relative; border: 0; background: transparent; border-radius: 8px; padding: 9px 2px 7px; min-height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; line-height: 1.2; }
+.tool svg { width: 20px; height: 20px; flex: none; }
+.tool:hover { background: var(--field); }
+.tool[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.tool kbd { position: absolute; top: 4px; right: 6px; font: 500 10px var(--font-data); opacity: .75; }
+.sep { height: 1px; flex: none; background: var(--line); margin: 6px 8px; }
+
+.stage { grid-area: stage; min-width: 0; min-height: 0; position: relative; background: var(--stage); display: grid; place-items: center; overflow: hidden; }
+.stage.cropping { padding-bottom: 72px; }
+.stage.drag { outline: 3px dashed var(--accent); outline-offset: -10px; }
+canvas { display: block; touch-action: none; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+
+.panel { grid-area: panel; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line); }
+.out, .pop { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.panel:has(.pop:not([hidden])) .out { display: none; }
+.panel h2 { margin: 0; font-size: 15px; font-weight: 700; }
+.cap { display: block; font-size: 12.5px; color: var(--muted); }
+.field { display: grid; gap: 5px; }
+.panel :is(input[type=text], input[type=number], select) { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--field); color: var(--ink); font-variant-numeric: tabular-nums; }
+.with-ext { display: flex; align-items: center; gap: 8px; }
 .meta { font-family: var(--font-data); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.howto { margin: 0; padding: 0 0 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.howto ol { margin: 6px 0 0; padding-left: 1.4em; }
+.howto li { padding: 2px 0; }
+.notice { color: var(--ink); }
+.actions-out { flex: none; display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+.actions-out .btn { flex: 1 1 auto; padding-inline: 10px; }
+#outToggle { display: none; flex: none; }
 
-.stage {
-  flex: 1; min-height: 0; position: relative; border-radius: 12px; background: var(--stage);
-  display: grid; place-items: center; overflow: hidden;
-}
-.stage.cropping { padding-bottom: 72px; box-sizing: border-box; }
-.stage.drag { outline: 3px dashed var(--accent); outline-offset: -8px; }
-canvas { display: block; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
-.notice {
-  position: absolute; left: 12px; top: 12px; background: var(--surface); border: 1px solid var(--line);
-  border-radius: 8px; padding: 6px 10px; font-size: 13px; color: var(--muted); max-width: calc(100% - 24px);
-  pointer-events: none;
-}
-.notice b { color: var(--ink); }
-
-.pop {
-  position: absolute; z-index: 5; width: 300px; max-width: calc(100% - 24px); background: var(--surface); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.22);
-  padding: 12px; display: flex; flex-direction: column; gap: 10px;
-}
-.pop label.cap { font-size: 12px; color: var(--muted); }
-.pop input[type=text] {
-  width: 100%; box-sizing: border-box; font: 500 15px var(--font-ui); padding: 8px 10px;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink);
-}
+.pop { padding-bottom: 0; }
+.pop #labelText { font-weight: 500; font-size: 16px; }
+.words { display: grid; gap: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-.chip:hover { border-color: var(--accent); }
-.chips.arrows { gap: 3px; flex-wrap: nowrap; }
-.arrows .chip { font-size: 14px; line-height: 1.2; padding: 2px 0; min-width: 0; flex: 1 1 0; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Source Sans 3", sans-serif; }
-#presets .chip { background: var(--surface); }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 4px 11px; min-height: 32px; font-size: 13px; }
+.chip:hover { border-color: var(--accent); background: var(--tint); }
+.chips.arrows { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.arrows .chip { padding: 0; font-size: 14px; line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Source Sans 3", sans-serif; }
 .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.seg button { border: 0; background: transparent; padding: 5px 10px; font-size: 13px; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 6px 8px; min-height: 36px; font-size: 13px; white-space: nowrap; }
 .seg button + button { border-left: 1px solid var(--line); }
-.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.sw { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); padding: 0; }
-.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
-.sw-custom { position: relative; display: inline-block; overflow: hidden; cursor: pointer; box-sizing: border-box;
-  background: conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935); }
-.sw-custom.on { box-shadow: 0 0 0 2px var(--ink); }
+.seg button:hover { background: var(--field); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.seg button:focus-visible { outline-offset: -3px; }
+.sw { width: 32px; height: 32px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line-strong); padding: 0; }
+.sw[aria-pressed="true"], .sw-custom.on { box-shadow: 0 0 0 2.5px var(--accent); }
+.sw-custom { position: relative; display: inline-block; overflow: hidden; cursor: pointer; background: conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935); }
+.sw-custom:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
 .sw-custom input { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); opacity: 0; cursor: pointer; border: 0; padding: 0; }
-.bgsw { width: 28px; height: 24px; border-radius: 6px; border: 1px solid var(--line); padding: 0; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
-.bgsw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
-.bgsw.none { background: repeating-conic-gradient(#c9cdc9 0 25%, #ffffff 0 50%) 0 0 / 10px 10px; color: #1d221f; }
-.alpha { display: flex; align-items: center; gap: 8px; width: 100%; }
-.alpha input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
-.alpha output { font-family: var(--font-data); font-size: 12px; color: var(--muted); width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
-.alpha.off { opacity: .4; pointer-events: none; }
-.pop .actions { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
-.actions-right { display: flex; gap: 8px; }
-.same { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; }
+.bgsw { width: 40px; height: 32px; border-radius: 7px; border: 1px solid var(--line-strong); padding: 0; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.bgsw[aria-pressed="true"] { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.bgsw.none { background: linear-gradient(to top right, #fff calc(50% - 1px), #c62828 calc(50% - 1px) calc(50% + 1px), #fff calc(50% + 1px)); font-size: 0; }
+.same { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 7px; padding: 4px 12px; min-height: 32px; font-size: 13px; }
 .same[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.link-toggle { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; margin-left: auto; cursor: pointer; }
-.link-toggle input { accent-color: var(--accent); margin: 0; }
-.link-danger { border: 1px solid var(--danger); background: var(--surface); color: var(--danger); padding: 6px 12px; border-radius: 10px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-.link-danger:hover { background: var(--danger); color: var(--surface); }
+.alpha { display: grid; grid-template-columns: 1fr 64px; align-items: center; gap: 4px 12px; }
+.alpha .cap { grid-column: 1 / -1; }
+.alpha input[type=range] { width: 100%; min-width: 0; height: 28px; margin: 0; accent-color: var(--accent); }
+.alpha output { font-family: var(--font-data); font-size: 12.5px; color: var(--muted); text-align: right; }
+.alpha.off { opacity: .4; pointer-events: none; }
+.more { border-top: 1px solid var(--line); }
+.more summary { padding: 12px 0; cursor: pointer; font-weight: 500; }
+.more-body { display: grid; gap: 16px; padding-bottom: 14px; }
+.pop .actions { position: sticky; bottom: 0; margin: auto -16px 0; padding: 12px 16px; display: flex; gap: 8px; background: var(--surface); border-top: 1px solid var(--line); }
+.pop .actions .btn { padding-inline: 10px; }
+#delBtn { color: var(--danger); }
+#delBtn:hover { border-color: var(--danger); }
+#doneBtn { flex: 1; }
 
-.cropbar {
-  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6;
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; width: max-content;
-  box-shadow: 0 8px 28px rgba(0,0,0,.22); max-width: calc(100% - 24px);
-}
+.cropbar { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: max-content; box-shadow: 0 6px 20px rgba(0,0,0,.2); max-width: calc(100% - 16px); }
 .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; z-index: 10; padding: 16px; }
 .overlay .card { background: var(--surface); border-radius: 12px; padding: 14px; max-width: min(900px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; }
-.overlay img { max-height: 70vh; object-fit: contain; }
-.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 13px; z-index: 20; }
+.overlay img { max-width: 100%; max-height: 70vh; object-fit: contain; }
+.toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 8px; font-size: 13px; z-index: 20; max-width: calc(100% - 24px); }
 
-@media (max-width: 1000px) { .brand { display: none; } }
-@media (max-width: 640px) {
+@media (max-height: 760px) and (min-width: 761px) { .tool { min-height: 50px; padding-block: 6px 5px; } .sep { margin-block: 2px; } }
+@media (max-width: 760px) {
+  body { grid-template: "pf" auto "bar" auto "stage" minmax(0, 1fr) "rail" auto "panel" auto / minmax(0, 1fr); }
+  .bar { padding: 6px 12px; }
   .brand { display: none; }
-  .tool span { display: none; }
-  .dl .cap { display: none; }
-  .pop { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; }
+  .btn, .pop .actions .btn { min-height: 44px; }
+  .bar .quiet span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bar .quiet { min-width: 44px; }
+  .rail { flex-direction: row; justify-content: space-between; gap: 2px; padding: 4px 6px; border: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .tool { flex: 1 1 auto; min-width: 48px; min-height: 48px; padding: 5px 2px 4px; font-size: 11.5px; }
+  .tool kbd { display: none; }
+  .sep { width: 1px; height: auto; margin: 8px 2px; }
+  .panel { border: 0; border-top: 1px solid var(--line); max-height: 46dvh; }
+  .out { display: none; }
+  .panel.show-out .out { display: flex; }
+  .howto { display: none; }
+  .panel:has(.pop:not([hidden])) .actions-out { display: none; }
+  .out, .pop { padding: 12px 12px 14px; gap: 14px; }
+  .pop { padding-bottom: 0; }
+  .pop .actions { margin-inline: -12px; padding: 8px 12px; }
+  .actions-out { padding: 8px 12px; }
+  #outToggle { display: inline-flex; width: 46px; padding: 0; }
+  .panel :is(input[type=text], input[type=number], select) { min-height: 44px; font-size: 16px; }
+  .chip, .same { min-height: 40px; }
+  .chips.arrows { gap: 3px; }
+  .seg button { min-height: 42px; }
+  .sw { width: 40px; height: 40px; }
+  .bgsw { width: 48px; height: 40px; }
+  .alpha input[type=range] { height: 40px; }
 }
-@media (prefers-reduced-motion: no-preference) { .pop { animation: in .12s ease-out; } @keyframes in { from { opacity: .4; transform: translateY(4px); } } }
-</style>
-<style>
-/* portfolio bar: first flex child of the body, pulled out to the edges with negative margins so the tool's own layout is untouched */
-.pf-bar { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -12px -16px 0; padding: 8px 16px; font-size: 12px; line-height: 1.3; background: var(--line); color: var(--muted); }
-.pf-bar a { color: var(--ink); text-decoration: none; white-space: nowrap; }
-.pf-bar a:hover, .pf-bar a:focus-visible { text-decoration: underline; }
+@media (max-width: 760px) and (max-height: 560px) { .rail { display: none; } }
+@media (max-width: 350px) { .tool { font-size: 10.5px; min-width: 0; } .rail .sep { display: none; } .actions-out { gap: 5px; padding-inline: 8px; } .actions-out .btn { padding-inline: 6px; font-size: 13px; } #outToggle { width: 40px; } #copyBtn svg { display: none; } }
 </style>
 </head>
 <body>
 <div class="pf-bar"><span>布樣標註工具 · 作品集示範</span><a href="../../index.html">← 作品集</a></div>
 <div class="bar">
-  <div class="bar-main">
   <div class="brand">布樣標註</div>
   <button class="btn" id="openBtn" type="button">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16v3h16v-3M12 4v11M7 9l5-5 5 5"/></svg>開啟照片
   </button>
   <input type="file" id="file" accept="image/*" hidden>
-  <div class="group" role="group" aria-label="工具">
-    <button class="tool" id="t-rect" data-tool="rect" aria-pressed="true" type="button" title="拖曳畫方框 (B)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1"/></svg><span>方框</span></button>
-    <button class="tool" id="t-ellipse" data-tool="ellipse" aria-pressed="false" type="button" title="拖曳畫圈圈 (C)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg><span>圈圈</span></button>
-    <button class="tool" id="t-none" data-tool="none" aria-pressed="false" type="button" title="點一下放文字 (T)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h14M12 6v13"/></svg><span>文字</span></button>
-  </div>
-  <div class="group" role="group" aria-label="旋轉">
-    <button class="tool" id="rotL" type="button" title="向左轉 (Shift+R)" aria-label="向左轉">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="11" height="11" rx="1.5"/><path d="M20 14V9a5 5 0 0 0-5-5h-5"/><path d="M13 1l-3 3 3 3"/></svg><span>90°</span></button>
-    <button class="tool" id="rotR" type="button" title="向右轉 (R)" aria-label="向右轉">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="11" height="11" rx="1.5"/><path d="M4 14V9a5 5 0 0 1 5-5h5"/><path d="M11 1l3 3-3 3"/></svg><span>90°</span></button>
-  </div>
-  <button class="btn" id="cropBtn" type="button" title="裁切 (K)">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v16h16"/><path d="M2 6h16v16"/></svg>裁切
-  </button>
-  <div class="group" role="group" aria-label="步驟">
-    <button class="tool" id="undoBtn" type="button" title="上一步 (Ctrl+Z)" disabled>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span>上一步</span></button>
-    <button class="tool" id="redoBtn" type="button" title="下一步 (Ctrl+Y)" disabled>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg><span>下一步</span></button>
-  </div>
-  </div>
+  <span class="spacer"></span>
+  <button class="btn quiet" id="undoBtn" type="button" title="上一步 (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span>上一步</span></button>
+  <button class="btn quiet" id="redoBtn" type="button" title="下一步 (Ctrl+Y)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg><span>下一步</span></button>
+</div>
+
+<div class="rail" role="group" aria-label="工具">
+  <button class="tool" id="t-rect" data-tool="rect" aria-pressed="true" type="button" title="拖曳畫方框 (B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="16" height="12" rx="1"/></svg><span>方框</span><kbd aria-hidden="true">B</kbd></button>
+  <button class="tool" id="t-ellipse" data-tool="ellipse" aria-pressed="false" type="button" title="拖曳畫圈圈 (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="8" ry="6"/></svg><span>圈圈</span><kbd aria-hidden="true">C</kbd></button>
+  <button class="tool" id="t-none" data-tool="none" aria-pressed="false" type="button" title="點一下放文字 (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h14M12 6v13"/></svg><span>文字</span><kbd aria-hidden="true">T</kbd></button>
+  <span class="sep"></span>
+  <button class="tool" id="cropBtn" type="button" title="裁切 (K)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v16h16"/><path d="M2 6h16v16"/></svg><span>裁切</span><kbd aria-hidden="true">K</kbd></button>
+  <button class="tool" id="rotL" type="button" title="向左轉 (Shift+R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="11" height="11" rx="1.5"/><path d="M20 14V9a5 5 0 0 0-5-5h-5"/><path d="M13 1l-3 3 3 3"/></svg><span>左轉</span></button>
+  <button class="tool" id="rotR" type="button" title="向右轉 (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="11" height="11" rx="1.5"/><path d="M4 14V9a5 5 0 0 1 5-5h5"/><path d="M11 1l3 3-3 3"/></svg><span>右轉</span><kbd aria-hidden="true">R</kbd></button>
 </div>
 
 <div class="stage" id="stage">
   <canvas id="cv" aria-label="照片與標註"></canvas>
-  <div class="notice" id="notice"><b>範例照片</b>：拖一張照片進來、貼上，或按「開啟照片」。在照片上拖曳畫框，放開後選文字。</div>
   <div class="cropbar" id="cropBar" hidden>
     <span class="meta" id="cropInfo"></span>
     <button type="button" class="btn" id="cropReset">還原原圖</button>
     <button type="button" class="btn" id="cropCancel">取消</button>
     <button type="button" class="btn primary" id="cropApply">套用裁切</button>
   </div>
-  <div class="pop" id="pop" hidden>
-    <div>
-      <label class="cap" for="labelText">文字</label>
-      <input type="text" id="labelText" placeholder="例如 09.10.2026 – DHL" autocomplete="off">
-    </div>
-    <div class="chips" id="presets"></div>
-    <div class="chips arrows" id="arrows"></div>
-    <div class="row">
-      <div class="seg" id="shapeSeg" role="group" aria-label="形狀">
-        <button type="button" data-shape="rect">方框</button>
-        <button type="button" data-shape="ellipse">圈圈</button>
-        <button type="button" data-shape="none">只有文字</button>
-      </div>
-    </div>
-    <div class="alpha" id="fsRow">
-      <label class="cap" for="fontSize">字體大小</label>
-      <input type="range" id="fontSize" min="8" max="150" step="1" value="32">
-      <input type="number" id="fontSizeNum" min="8" max="150" step="1" value="32" aria-label="字體大小數值" style="width:56px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)">
-    </div>
-    <div class="alpha" id="strokeRow">
-      <label class="cap" for="strokeW">框線粗細</label>
-      <input type="range" id="strokeW" min="1" max="20" step="1" value="5">
-      <output id="strokeOut" for="strokeW">5</output>
-    </div>
-    <div class="colorblock">
-      <label class="cap">字的顏色</label>
-      <div class="row" id="colors" role="group" aria-label="字的顏色" style="margin-top:4px"></div>
-      <div id="frameRow" style="margin-top:8px"><label class="cap">框的顏色</label>
-        <div class="row" id="frameColors" role="group" aria-label="框的顏色" style="margin-top:4px"><button type="button" class="same" id="frameSame">跟字一樣</button></div>
-      </div>
-    </div>
-    <div id="bgRow">
-      <label class="cap">底色</label>
-      <div class="row" id="bgs" role="group" aria-label="底色" style="margin-top:4px"></div>
-    </div>
-    <div class="row">
-      <label class="cap">文字邊線</label>
-      <div class="seg" id="haloSeg" role="group" aria-label="文字邊線">
-        <button type="button" data-halo="off">無</button>
-        <button type="button" data-halo="white">白邊</button>
-        <button type="button" data-halo="black">黑邊</button>
-      </div>
-    </div>
-    <div class="alpha" id="alphaRow">
-      <label class="cap" for="bgAlpha">底色透明度</label>
-      <input type="range" id="bgAlpha" min="0" max="100" step="5" value="100">
-      <output id="alphaOut" for="bgAlpha">100%</output>
-    </div>
-    <div class="actions">
-      <button type="button" class="link-danger" id="delBtn" title="Delete"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>刪除</button>
-      <span class="actions-right"><button type="button" class="btn" id="dupBtn" title="Ctrl+D"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>複製標籤</button>
-      <button type="button" class="btn primary" id="doneBtn">完成</button></span>
-    </div>
-  </div>
 </div>
 
-<div class="footer">
-  <div class="bar-sub">
-  <div class="dl">
-    <label class="cap" for="outSize">下載大小</label>
-    <select id="outSize">
+<aside class="panel" id="panel" aria-label="設定與輸出">
+  <div class="out">
+    <div class="howto"><div class="notice" id="notice">這是範例照片，可以直接試。</div>
+      <ol aria-label="怎麼用"><li>在照片上拖曳，畫一個框</li><li>在這裡打字或按預設文字</li><li>按「複製到郵件」，到 Outlook 貼上</li></ol>
+    </div>
+    <h2>輸出</h2>
+    <div class="field">
+      <label class="cap" for="mailSize">複製到郵件的大小</label>
+      <select id="mailSize" title="複製到郵件時用的照片大小">
+      <option value="L800">長邊 800 px</option>
+      <option value="L1280">長邊 1280 px</option>
+      <option value="L1920">長邊 1920 px</option>
+      <option value="1">原尺寸</option>
+    </select>
+    </div>
+    <div class="field">
+      <label class="cap" for="outSize">下載大小</label>
+      <select id="outSize">
       <option value="1">原尺寸</option>
       <option value="0.75">75%</option>
       <option value="0.5">50%</option>
@@ -269,31 +224,80 @@ canvas { display: block; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.1
       <option value="L800">長邊 800 px</option>
       <option value="custom">自訂寬度…</option>
     </select>
-    <input type="number" id="customW" min="50" step="10" placeholder="寬度 px" hidden>
-    <span class="meta" id="meta"></span>
+      <input type="number" id="customW" min="50" step="10" placeholder="寬度 px" aria-label="寬度 px" hidden>
+      <span class="meta" id="meta"></span>
+    </div>
+    <div class="field">
+      <label class="cap" for="fileName">檔名</label>
+      <div class="with-ext"><input type="text" id="fileName" autocomplete="off" spellcheck="false" title="下載的檔名，副檔名會自動加上"><span class="meta" id="fileExt">.jpg</span></div>
+    </div>
   </div>
-  <div class="dl">
-    <label class="cap" for="fileName">檔名</label>
-    <input type="text" id="fileName" class="fname" autocomplete="off" spellcheck="false" title="下載的檔名，副檔名會自動加上">
-    <span class="meta" id="fileExt">.jpg</span>
+
+  <div class="pop" id="pop" hidden>
+    <div class="words">
+      <label for="labelText"><b>文字</b></label>
+      <input type="text" id="labelText" placeholder="例如 09.10.2026 – DHL" autocomplete="off">
+      <div class="chips" id="presets" role="group" aria-label="插入文字"></div>
+      <div class="chips arrows" id="arrows" role="group" aria-label="插入箭頭"></div>
+    </div>
+    <div class="field"><span class="cap">形狀</span>
+      <div class="seg" id="shapeSeg" role="group" aria-label="形狀">
+        <button type="button" data-shape="rect">方框</button>
+        <button type="button" data-shape="ellipse">圈圈</button>
+        <button type="button" data-shape="none">只有文字</button>
+      </div>
+    </div>
+    <div class="field"><span class="cap">字的顏色</span>
+      <div class="row" id="colors" role="group" aria-label="字的顏色"></div>
+    </div>
+    <div class="field" id="bgRow"><span class="cap">底色</span>
+      <div class="row" id="bgs" role="group" aria-label="底色"></div>
+    </div>
+    <div class="alpha" id="fsRow">
+      <label class="cap" for="fontSize">字體大小</label>
+      <input type="range" id="fontSize" min="8" max="150" step="1" value="32">
+      <input type="number" id="fontSizeNum" min="8" max="150" step="1" value="32" aria-label="字體大小數值">
+    </div>
+    <details class="more" id="more">
+      <summary>更多樣式</summary>
+      <div class="more-body">
+        <div class="field" id="frameRow"><span class="cap">框的顏色</span>
+          <div class="row" id="frameColors" role="group" aria-label="框的顏色"><button type="button" class="same" id="frameSame">跟字一樣</button></div>
+        </div>
+        <div class="alpha" id="strokeRow">
+          <label class="cap" for="strokeW">框線粗細</label>
+          <input type="range" id="strokeW" min="1" max="20" step="1" value="5">
+          <output id="strokeOut" for="strokeW">5</output>
+        </div>
+        <div class="alpha" id="alphaRow">
+          <label class="cap" for="bgAlpha">底色透明度</label>
+          <input type="range" id="bgAlpha" min="0" max="100" step="5" value="100">
+          <output id="alphaOut" for="bgAlpha">100%</output>
+        </div>
+        <div class="field"><span class="cap">文字邊線</span>
+          <div class="seg" id="haloSeg" role="group" aria-label="文字邊線">
+        <button type="button" data-halo="off">無</button>
+        <button type="button" data-halo="white">白邊</button>
+        <button type="button" data-halo="black">黑邊</button>
+      </div>
+        </div>
+      </div>
+    </details>
+    <div class="actions">
+      <button type="button" class="btn" id="delBtn" title="Delete"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>刪除</button>
+      <button type="button" class="btn" id="dupBtn" title="Ctrl+D"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/></svg>複製標籤</button>
+      <button type="button" class="btn soft" id="doneBtn">完成</button>
+    </div>
   </div>
-  <div class="dl">
-    <label class="cap" for="mailSize">複製到郵件的大小</label>
-    <select id="mailSize" title="複製到郵件時用的照片大小">
-      <option value="L800">長邊 800 px</option>
-      <option value="L1280">長邊 1280 px</option>
-      <option value="L1920">長邊 1920 px</option>
-      <option value="1">原尺寸</option>
-    </select>
-  </div>
-  </div>
-  <div class="bar-actions">
-  <button class="btn" id="copyBtn" type="button" title="複製後到 Outlook 新郵件按 Ctrl+V">
+
+  <div class="actions-out">
+    <button class="btn" id="outToggle" type="button" aria-expanded="false" aria-label="輸出設定" title="輸出設定"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+    <button class="btn" id="copyBtn" type="button" title="複製後到 Outlook 新郵件按 Ctrl+V">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>複製到郵件
   </button>
-  <button class="btn primary" id="saveBtn" type="button" title="Ctrl+S">下載</button>
+    <button class="btn primary" id="saveBtn" type="button" title="Ctrl+S">下載</button>
   </div>
-</div>
+</aside>
 <script>
 (() => {
   const COLORS = [
@@ -375,11 +379,12 @@ canvas { display: block; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.1
       anns = []; sel = -1; history = []; future = [];
       if (isSample) {
         anns = [
-          { shape: "none", x: W / 2, y: H * 0.17, w: 0, h: 0, text: `${today} – DHL`, color: "red", size: "m", bg: "white", bgAlpha: 1 },
+          { shape: "none", x: W / 2, y: H * 0.17, w: 0, h: 0, text: `${today} – DHL`, color: "white", size: "m", bg: "white", bgAlpha: 1 },
           { shape: "rect", x: W * 0.12, y: H * 0.42, w: W * 0.76, h: H * 0.3, text: `${yesterday} – GLS`, color: "blue", size: "m", bg: "white", bgAlpha: 0.6 },
         ];
       }
       $("notice").hidden = !isSample;
+      $("copyBtn").disabled = $("saveBtn").disabled = false;
       updateOutMeta();
       updateUndo(); fit();
       // ?shot=1：作品集截圖用，選取第二個範例標籤並打開編輯卡
@@ -407,7 +412,6 @@ canvas { display: block; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.1
     cv.style.width = dw + "px"; cv.style.height = dh + "px";
     cv.width = Math.round(dw * dpr); cv.height = Math.round(dh * dpr);
     render();
-    if (!pop.hidden) placePop();
   }
   new ResizeObserver(fit).observe(stage);
 
@@ -725,14 +729,22 @@ canvas { display: block; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.1
     commit(d.before); render(); showPop(false);
   });
 
-  // ---------- popover ----------
+  // phone layout: the panel sits under the photo, so hold its height while a finger is down or the photo would move under it
+  const panel = $("panel");
+  cv.addEventListener("pointerdown", () => { panel.style.height = panel.getBoundingClientRect().height + "px"; }, true);
+  ["pointerup", "pointercancel"].forEach((t) => window.addEventListener(t, () => { panel.style.height = ""; }));
+  $("outToggle").addEventListener("click", () => $("outToggle").setAttribute("aria-expanded", String(panel.classList.toggle("show-out"))));
+  $("more").open = store.get("bm-more", false);
+  $("more").addEventListener("toggle", () => store.set("bm-more", $("more").open));
+
+  // ---------- label panel ----------
   let popBefore = null;
   function showPop(isNew) {
     if (sel < 0) return;
     const a = anns[sel];
     popBefore = isNew ? null : snap();
     $("labelText").value = a.text || "";
-    syncPop(); pop.hidden = false; placePop();
+    syncPop(); pop.hidden = false; pop.scrollTop = 0;
     // new shape: start typing right away; existing shape: keep focus off the text box so the Delete key removes it
     if (isNew) { $("labelText").focus(); $("labelText").select(); } else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
@@ -744,25 +756,6 @@ canvas { display: block; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.1
     const a = anns[sel];
     if (a && a.text.trim()) { recent = [a.text.trim(), ...recent.filter((t) => t !== a.text.trim())].slice(0, 6); store.set("bm-recent", recent); }
     if (a && a.shape === "none" && !a.text.trim()) { anns.splice(sel, 1); sel = -1; render(); }
-  }
-  function placePop() {
-    if (sel < 0 || !anns[sel]) return;
-    const b = bbox(anns[sel]);
-    const cr = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    const pw = pop.offsetWidth, ph = pop.offsetHeight;
-    const v = view(), GAP = 32;
-    const photoL = cr.left - sr.left, photoR = cr.right - sr.left;
-    let left, top;
-    if (sr.width - photoR >= pw + GAP + 12) { left = photoR + GAP; top = cr.top - sr.top; }        // beside the photo, right
-    else if (photoL >= pw + GAP + 12) { left = photoL - GAP - pw; top = cr.top - sr.top; }          // beside the photo, left
-    else {                                                                                           // no room: keep clear of the shape
-      left = photoL + (b.x + b.w - v.x) * scale + 48;
-      if (left + pw > sr.width - 12) left = photoL + (b.x - v.x) * scale - pw - 48;
-      if (left < 12) left = Math.max(12, (sr.width - pw) / 2);
-      top = cr.top - sr.top + (b.y - v.y) * scale;
-    }
-    top = Math.min(Math.max(12, top), Math.max(12, sr.height - ph - 12));
-    pop.style.left = left + "px"; pop.style.top = top + "px";
   }
   function buildChips() {
     const set = [`${today} – DHL`, `${today} – GLS`, `${yesterday} – DHL`, `${yesterday} – GLS`, ...recent];
@@ -812,7 +805,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.1
     }
     a[k] = v;
     if (k === "color" || k === "size" || k === "bg" || k === "bgAlpha" || k === "stroke" || k === "halo" || k === "fs" || k === "frameColor") { prefs[k] = v; store.set("bm-prefs", prefs); }
-    syncPop(); render(); placePop();
+    syncPop(); render();
   }
   COLORS.forEach((c) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.dataset.color = c.id;
@@ -1091,6 +1084,7 @@ canvas { display: block; touch-action: none; box-shadow: 0 1px 3px rgba(0,0,0,.1
   }
 
   // ---------- start ----------
+  $("copyBtn").disabled = $("saveBtn").disabled = true;   // until a photo is open
   const sample = makeSample();
   loadImage(sample.src, "範例", "image/jpeg", true);
   document.fonts?.ready.then(render);

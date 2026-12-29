@@ -12,10 +12,10 @@ fitShots();addEventListener('resize',fitShots);addEventListener('load',fitShots)
   const ctx=cv.getContext('2d');if(!ctx)return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const rgb=c=>{const m=c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);if(!m)return[168,217,197];let h=m[1];if(h.length===3)h=h.replace(/./g,x=>x+x);return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+  const rgb=c=>{const m=c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);if(!m)return[86,214,232];let h=m[1];if(h.length===3)h=h.replace(/./g,x=>x+x);return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
   const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
-  const AMBER=[232,183,92],TEAL=[52,128,160],VIOLET=[96,92,180];
-  let W=0,H=0,dpr=1,A=[168,217,197],INK=[237,242,246],grain=null,visible=true,raf=0,hz=.5,mob=false;
+  let AMBER=[31,143,138],TEAL=[18,106,148],VIOLET=[36,80,143];   // 光暈三色，實際值讀 --glow-1～3
+  let W=0,H=0,dpr=1,A=[86,214,232],INK=[234,245,249],grain=null,visible=true,raf=0,hz=.5,mob=false;
   const mouse={x:.7,y:.45,tx:.7,ty:.45};
   function size(){
     const r=hero.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,W<700?1:1.5);
@@ -23,7 +23,7 @@ fitShots();addEventListener('resize',fitShots);addEventListener('load',fitShots)
     mob=W<700;hz=.5;
     if(mob){const a=hero.querySelector('.actions');if(a)hz=Math.min(.7,Math.max(.3,(a.getBoundingClientRect().bottom-r.top+10)/H))}
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-    A=rgb(css('--blue'));INK=rgb(css('--ink'));
+    A=rgb(css('--blue'));INK=rgb(css('--ink'));TEAL=rgb(css('--glow-1'));VIOLET=rgb(css('--glow-2'));AMBER=rgb(css('--glow-3'));
     if(!grain){grain=document.createElement('canvas');grain.width=grain.height=180;const g=grain.getContext('2d'),id=g.createImageData(180,180);
       for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255|0;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}g.putImageData(id,0,0)}
   }
@@ -99,4 +99,11 @@ fitShots();addEventListener('resize',fitShots);addEventListener('load',fitShots)
   document.addEventListener('visibilitychange',start);
   if('IntersectionObserver'in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;start()}).observe(hero);
   size();start();
+})();
+
+// 手機選單：點了連結、點外面或按 Esc 就收起來
+(function(){const m=document.querySelector('.m-menu');if(!m)return;
+  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.open=false}));
+  document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}});
 })();

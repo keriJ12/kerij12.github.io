@@ -304,7 +304,7 @@ window.WEAVE_EN={
   "Demo 現在怎麼做": "Current demo behaviour",
   "為什麼這樣放": "Design rationale",
   "未來整合才可能": "Future integration",
-  "原則：AI 不做決定，但放在「輸入雜亂、需要理解語意、結果可被人核對」的位置——草稿、摘要、抽取、辨識。業務規則、庫存數字、責任簽核用規則與人工確認。AI 輔助位需要真實樣本驗證後才實作；沒有真實導入與效益數據，不宣稱省下多少成本。": "AI may structure unstructured information for review. Rules handle quantities and workflow; people remain accountable for sign-off. Future assistance needs evaluation with real samples. No deployment results or cost savings are claimed.",
+  "原則：AI 不做決定，但放在「輸入雜亂、需要理解語意、結果可被人核對」的位置——草稿、摘要、抽取、辨識。業務規則、庫存數字、責任簽核用規則與人工確認。AI 輔助位需要真實樣本驗證後才實作。": "AI may structure unstructured information for review. Rules handle quantities and workflow; people remain accountable for sign-off. Future assistance needs evaluation with real samples.",
   "人工決定＋AI 輔助位": "Human decisions + Future AI assistance",
   "規則，不放 AI": "Rules, not AI",
   "規則＋AI 輔助位": "Rules + Future AI assistance",

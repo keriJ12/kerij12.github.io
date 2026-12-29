@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: two-panel workbench — symbol set grouped in standard output order on the left, sticky label-tape preview + export on the right */
+/* Layout: symbol set in standard output order on the left; preview + download stay in view on the right (phone: pinned to the top) */
 :root{
   --bg:#eceff3; --panel:#fbfcfd; --ink:#15202c; --muted:#5a6676; --line:#d2d8e0;
-  --accent:#2c49c9; --accent-soft:#e3e8fb; --tape:#ffffff; --tape-edge:#c9cfd8; --bar:#e4e7ec;
+  --accent:#2c49c9; --accent-ink:#fff; --accent-soft:#e3e8fb; --tape:#ffffff; --tape-edge:#c9cfd8; --bar:#e4e7ec;
   --display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -18,10 +18,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#11151b; --panel:#181e26; --ink:#e5e9ef; --muted:#97a2b0; --line:#2b3440;
-  --accent:#8197ff; --accent-soft:#232c48; --tape:#f6f7f9; --tape-edge:#3a4350; --bar:#181e26; color-scheme:dark}}
+  --accent:#8197ff; --accent-ink:#11151b; --accent-soft:#232c48; --tape:#f6f7f9; --tape-edge:#3a4350; --bar:#181e26; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#11151b; --panel:#181e26; --ink:#e5e9ef; --muted:#97a2b0; --line:#2b3440;
-  --accent:#8197ff; --accent-soft:#232c48; --tape:#f6f7f9; --tape-edge:#3a4350; --bar:#181e26; color-scheme:dark}
+  --accent:#8197ff; --accent-ink:#11151b; --accent-soft:#232c48; --tape:#f6f7f9; --tape-edge:#3a4350; --bar:#181e26; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 img{max-width:100%}
@@ -82,7 +82,7 @@ select,input[type=text]{font:500 14px var(--body);color:var(--ink);background:va
 input[type=range]{width:100%;accent-color:var(--accent)}
 .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{flex:1;font:500 13px var(--body);padding:7px 4px;border:0;background:transparent;color:var(--ink);cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
 .check input{accent-color:var(--accent);width:16px;height:16px}
 .export{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}
@@ -90,11 +90,54 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .fn{display:flex;align-items:center;gap:6px}
 .fn span{font-family:var(--mono);font-size:13px;color:var(--ink)}
 .tape.checker canvas{background:repeating-conic-gradient(#e4e7ec 0 25%,#ffffff 0 50%) 0 0/12px 12px}
-.primary{width:100%;font:700 15px var(--body);padding:12px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;margin-top:12px}
+.primary{width:100%;font:700 15px var(--body);padding:12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer;margin-top:12px}
 .primary:disabled{opacity:.45;cursor:not-allowed}
 .status{font-size:13px;color:var(--muted);margin-top:8px;min-height:1.2em}
 .fallback{margin-top:10px;font-size:13px;color:var(--muted)}
 .fallback img{display:block;max-width:100%;border:1px solid var(--line);border-radius:4px;margin-top:6px;background:#fff}
+
+/* ---- 2026-12-29 interface pass ---- */
+.topbar{flex-wrap:nowrap}
+.topbar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{min-height:36px}
+.seg button{min-height:38px}
+select,input[type=text]{min-height:38px;border-color:var(--muted)}
+.opt[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.opt.none[aria-pressed="true"]{background:transparent;box-shadow:none;border-color:var(--muted);font-weight:500}
+.tape canvas{width:auto;height:auto;max-width:100%;max-height:300px}
+.preview .meta{flex-wrap:wrap}
+.preview .status:empty{display:none}
+.legend{margin:0}
+.more{border-top:1px solid var(--line);margin-top:14px}
+.more summary{padding:11px 0;cursor:pointer;font-weight:600;font-size:14px}
+.more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:901px){
+  aside{max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin}
+  aside>*{flex:none}
+  .preview{position:sticky;top:0;z-index:2;box-shadow:0 8px 12px -8px rgba(20,32,44,.25)}
+  .preview .tape canvas{max-height:220px}
+}
+@media (max-width:900px){
+  .grid{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  aside{display:contents}
+  .preview{order:-1;position:sticky;top:0;z-index:5;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));border-radius:0;border-width:0 0 1px;padding:10px 16px;box-shadow:0 6px 14px rgba(20,32,44,.12);
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+  .preview h3{display:none}
+  .preview .tape,.preview .status,.preview .fallback{grid-column:1/-1;margin:0}
+  .preview .tape{padding:10px}
+  .preview .tape canvas{max-height:130px}
+  .preview .tape .empty{padding:12px 8px}
+  .preview .meta{flex-direction:column;gap:0;margin:0;font-size:11px;letter-spacing:-.02em}
+  .preview .primary{width:auto;margin:0;padding:0 16px;min-height:44px}
+  header{border-bottom:0;padding-bottom:0}
+  .presets{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px}
+  .presets>*{flex:none}
+  .chip,.seg button,select,input[type=text]{min-height:44px}
+  select,input[type=text]{font-size:16px}
+  .check{min-height:44px}
+  input[type=range]{height:36px}
+}
+@media (max-width:600px){.presets{position:relative}.presets span{position:static}}
 </style>
 </head>
 <body>
@@ -110,33 +153,34 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     <div class="groups" id="groups"></div>
 
     <aside>
-      <div class="card">
+      <div class="card preview">
         <h3>Vorschau</h3>
         <div class="tape" id="tape"><canvas id="out"></canvas><div class="empty" id="empty" hidden>Noch keine Symbole ausgewählt. Wählen Sie links pro Gruppe ein Symbol.</div></div>
         <div class="meta"><span id="dims">—</span><span id="count">—</span></div>
-        <ul class="legend" id="legend"></ul>
+        <button class="primary" id="export" type="button">JPEG herunterladen</button>
+        <div class="status" id="status" role="status"></div>
+        <div class="fallback" id="fallback" hidden>Direkter Download ist in dieser Ansicht nicht möglich. Rechtsklick auf das Bild und „Bild speichern unter …“ wählen, am Handy lange drücken.<img id="fbimg" alt="Zusammengestellte Pflegesymbole"></div>
+      </div>
+
+      <div class="card">
+        <ul class="legend" id="legend" aria-label="Bedeutung der Symbole"></ul>
       </div>
 
       <div class="card">
         <h3>Ausgabe</h3>
         <div class="form">
-          <div class="full">
-            <div class="seg" role="group" aria-label="Anordnung">
+          <div class="full"><div class="seg" role="group" aria-label="Anordnung">
               <button type="button" id="lay-h" aria-pressed="true">Nebeneinander</button>
               <button type="button" id="lay-v" aria-pressed="false">Untereinander</button>
-            </div>
-          </div>
+            </div></div>
           <label class="f">Breite (cm)<input type="text" inputmode="decimal" id="wcm" value="6"></label>
           <label class="f">Höhe (cm)<input type="text" inputmode="decimal" id="hcm" value="1.5"></label>
-          <label class="f">Auflösung
-            <select id="dpi">
-              <option value="300">300 dpi</option>
-              <option value="600">600 dpi</option>
-              <option value="1200">1200 dpi</option>
-            </select>
-          </label>
-          <label class="f"><span class="row">Symbolabstand <output id="o-gap"></output></span><input type="range" id="gap" min="0" max="60" step="1" value="8"></label>
-          <label class="f full"><span class="row">Rand <output id="o-pad"></output></span><input type="range" id="pad" min="0" max="40" step="1" value="8"></label>
+          <div class="f full"><div class="seg" role="group" aria-label="Dateiformat">
+            <button type="button" id="fmt-jpg" aria-pressed="true">JPEG</button>
+            <button type="button" id="fmt-png" aria-pressed="false">PNG</button>
+          </div></div>
+          <label class="check full" id="t-wrap" hidden><input type="checkbox" id="transparent"> Transparenter Hintergrund</label>
+          <label class="f full">Dateiname<span class="fn"><input type="text" id="fname" value="washsymbol" spellcheck="false"><span id="ext">.jpg</span></span></label>
           <label class="f">Farbe
             <select id="scheme">
               <option value="bw">Schwarz auf Weiß</option>
@@ -153,21 +197,21 @@ input[type=range]{width:100%;accent-color:var(--accent)}
           </label>
           <label class="check full"><input type="checkbox" id="caption"> Beschriftung ins Bild übernehmen</label>
         </div>
-        <div class="export">
-          <div class="sub">Dateiformat</div>
-          <div class="seg" role="group" aria-label="Dateiformat">
-            <button type="button" id="fmt-jpg" aria-pressed="true">JPEG</button>
-            <button type="button" id="fmt-png" aria-pressed="false">PNG</button>
-          </div>
+        <details class="more">
+          <summary>Weitere Einstellungen</summary>
           <div class="form">
+            <label class="f">Auflösung
+            <select id="dpi">
+              <option value="300">300 dpi</option>
+              <option value="600">600 dpi</option>
+              <option value="1200">1200 dpi</option>
+            </select>
+          </label>
+            <label class="f"><span class="row">Symbolabstand <output id="o-gap"></output></span><input type="range" id="gap" min="0" max="60" step="1" value="8"></label>
+            <label class="f full"><span class="row">Rand <output id="o-pad"></output></span><input type="range" id="pad" min="0" max="40" step="1" value="8"></label>
             <label class="f full" id="q-wrap"><span class="row">JPEG-Qualität <output id="o-q"></output></span><input type="range" id="quality" min="60" max="100" step="1" value="95"></label>
-            <label class="check full" id="t-wrap" hidden><input type="checkbox" id="transparent"> Transparenter Hintergrund</label>
-            <label class="f full">Dateiname<span class="fn"><input type="text" id="fname" value="washsymbol" spellcheck="false"><span id="ext">.jpg</span></span></label>
           </div>
-          <button class="primary" id="export" type="button">JPEG herunterladen</button>
-          <div class="status" id="status" role="status"></div>
-          <div class="fallback" id="fallback" hidden>Direkter Download ist in dieser Ansicht nicht möglich. Rechtsklick auf das Bild und „Bild speichern unter …“ wählen, am Handy lange drücken.<img id="fbimg" alt="Zusammengestellte Pflegesymbole"></div>
-        </div>
+        </details>
       </div>
     </aside>
   </div>
@@ -194,9 +238,9 @@ const GROUPS=[
    o("b_no","不可漂白","Nicht bleichen","Do not bleach","不可漂白")]}]},
  {n:3,title:"Bügeln",code:"Ironing",sets:[{k:"iron",opts:[
    o("i_any","可熨燙","Bügeln erlaubt","Ironing allowed","可熨燙"),
-   o("i1","110°C","Bügeln bei max. 110 °C","Iron at max 110 °C","熨燙最高 110°C"),
-   o("i2","150°C","Bügeln bei max. 150 °C","Iron at max 150 °C","熨燙最高 150°C"),
-   o("i3","200°C","Bügeln bei max. 200 °C","Iron at max 200 °C","熨燙最高 200°C"),
+   o("i1","120°C","Bügeln bei max. 120 °C","Iron at max 120 °C","熨燙最高 120°C"),
+   o("i2","160°C","Bügeln bei max. 160 °C","Iron at max 160 °C","熨燙最高 160°C"),
+   o("i3","210°C","Bügeln bei max. 210 °C","Iron at max 210 °C","熨燙最高 210°C"),
    o("i_nosteam","不可蒸氣","Nicht mit Dampf bügeln","Do not steam iron","不可蒸氣熨燙"),
    o("i0","不可熨燙","Nicht bügeln","Do not iron","不可熨燙")]}]},
  {n:4,title:"Professionelle Textilpflege",code:"Professional care",sets:[
@@ -221,7 +265,7 @@ const GROUPS=[
 ];
 const SHORT={wash_any:"Waschbar",w30_0:"30 °C",w30_1:"30 °C schonend",w30_2:"30 °C sehr schonend",w40_0:"40 °C",hand:"Handwäsche",hand30:"Handwäsche 30 °C",nowash:"Nicht waschen",
  b_any:"Bleichen erlaubt",b_cl:"Chlorbleiche",b_no:"Nicht bleichen",
- i_any:"Bügeln erlaubt",i1:"110 °C",i2:"150 °C",i3:"200 °C",i_nosteam:"Ohne Dampf",i0:"Nicht bügeln",
+ i_any:"Bügeln erlaubt",i1:"120 °C",i2:"160 °C",i3:"210 °C",i_nosteam:"Ohne Dampf",i0:"Nicht bügeln",
  d_any:"Chem. Reinigung",P0:"P",P1:"P schonend",P2:"P sehr schonend",F0:"F",F1:"F schonend",F2:"F sehr schonend",D0:"Nicht chem. reinigen",
  W0:"W",W1:"W schonend",W2:"W sehr schonend",t_any:"Trockner erlaubt",t2:"Normal",t1:"Niedrige Temp.",t0:"Nicht im Trockner"};
 GROUPS.forEach(g=>g.sets.forEach(s=>s.opts.forEach(x=>{x.s=SHORT[x.id]||x.s})));
@@ -233,21 +277,21 @@ const BY={};GROUPS.forEach(g=>g.sets.forEach(s=>BY[s.k]=s.opts));
 const base={wash:null,bleach:"b_no",iron:null,dryclean:"P0",wetclean:null,tumble:"t0"};
 const PRESETS=[
  {name:"30 °C · nicht bleichen · nicht bügeln",file:"30C_nicht-buegeln",sel:{...base,wash:"w30_0",iron:"i0"}},
- {name:"30 °C · Bügeln 110 °C",file:"30C_buegeln-110",sel:{...base,wash:"w30_0",iron:"i1"}},
- {name:"30 °C · Bügeln 150 °C",file:"30C_buegeln-150",sel:{...base,wash:"w30_0",iron:"i2"}},
- {name:"40 °C · Bügeln 110 °C",file:"40C_buegeln-110",sel:{...base,wash:"w40_0",iron:"i1"}},
- {name:"40 °C · Bügeln 150 °C",file:"40C_buegeln-150",sel:{...base,wash:"w40_0",iron:"i2"}},
- {name:"Handwäsche · Bügeln 110 °C",file:"handwaesche_buegeln-110",sel:{...base,wash:"hand",iron:"i1"}},
- {name:"Handwäsche · Bügeln 150 °C",file:"handwaesche_buegeln-150",sel:{...base,wash:"hand",iron:"i2"}},
- {name:"Nicht waschen · Bügeln 110 °C",file:"nicht-waschen_buegeln-110",sel:{...base,wash:"nowash",iron:"i1"}},
- {name:"Nicht waschen · Bügeln 150 °C",file:"nicht-waschen_buegeln-150",sel:{...base,wash:"nowash",iron:"i2"}},
+ {name:"30 °C · Bügeln 120 °C",file:"30C_buegeln-120",sel:{...base,wash:"w30_0",iron:"i1"}},
+ {name:"30 °C · Bügeln 160 °C",file:"30C_buegeln-160",sel:{...base,wash:"w30_0",iron:"i2"}},
+ {name:"40 °C · Bügeln 120 °C",file:"40C_buegeln-120",sel:{...base,wash:"w40_0",iron:"i1"}},
+ {name:"40 °C · Bügeln 160 °C",file:"40C_buegeln-160",sel:{...base,wash:"w40_0",iron:"i2"}},
+ {name:"Handwäsche · Bügeln 120 °C",file:"handwaesche_buegeln-120",sel:{...base,wash:"hand",iron:"i1"}},
+ {name:"Handwäsche · Bügeln 160 °C",file:"handwaesche_buegeln-160",sel:{...base,wash:"hand",iron:"i2"}},
+ {name:"Nicht waschen · Bügeln 120 °C",file:"nicht-waschen_buegeln-120",sel:{...base,wash:"nowash",iron:"i1"}},
+ {name:"Nicht waschen · Bügeln 160 °C",file:"nicht-waschen_buegeln-160",sel:{...base,wash:"nowash",iron:"i2"}},
 ];
 
 /* ---------- state ---------- */
 const STORE="washsym-portfolio-v1";
-const DEF={sel:{...PRESETS[0].sel},layout:"h",wcm:6,hcm:1.5,dpi:300,gap:8,pad:8,scheme:"bw",lang:"de",caption:false,fmt:"jpg",transparent:false,quality:95,fname:PRESETS[0].file};
+const DEF={sel:{...PRESETS[0].sel},layout:"h",wcm:6,hcm:1.5,dpi:300,gap:8,pad:8,scheme:"bw",lang:"de",caption:false,fmt:"jpg",transparent:false,quality:95,fname:PRESETS[0].file,autoName:true};
 let S=structuredClone(DEF);
-try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&s.sel)S={...S,...s,sel:{...S.sel,...s.sel}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(s&&s.sel)S={...S,...s,sel:{...S.sel,...s.sel},autoName:s.autoName??PRESETS.some(p=>p.file===s.fname)}}catch(e){}
 for(const k of ORDER){if(S.sel[k]&&!SYM[S.sel[k]])S.sel[k]=null}
 const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}};
 const num=(v,d)=>{const n=parseFloat(String(v).replace(",","."));return n>0&&n<100?n:d};
@@ -293,7 +337,7 @@ function buildGroups(){
 }
 function buildPresets(){
   PRESETS.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.id="preset-"+i;b.textContent=p.name;
-    b.onclick=()=>{S.sel={...p.sel};S.fname=p.file||p.name;$("fname").value=S.fname;sync()};$("presets").appendChild(b)});
+    b.onclick=()=>{S.sel={...p.sel};S.autoName=true;sync()};$("presets").appendChild(b)});
 }
 
 /* ---------- composition ---------- */
@@ -358,10 +402,19 @@ async function pngDpi(blob,dpi){
   return new Blob([out],{type:"image/png"});
 }
 
+/* ---------- file name: follows the selection until the user types an own name ---------- */
+const slug=t=>t.replace(/ °C/g,"C").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").replace(/[A-Z]{2,}|[A-Z](?=[a-z])/g,m=>m.toLowerCase());
+function autoName(){
+  const p=PRESETS.find(p=>same(p.sel,S.sel));if(p)return p.file;
+  const parts=ORDER.filter(k=>S.sel[k]&&S.sel[k]!==base[k]).map(k=>{const v=S.sel[k];return k==="iron"&&/^i[123]$/.test(v)?"buegeln-"+parseInt(SHORT[v]):slug(SHORT[v])+(k==="tumble"&&/^t[12]$/.test(v)?"-trocknen":"")});
+  return parts.join("_")||"pflegesymbole";
+}
+
 /* ---------- sync ---------- */
 const same=(a,b)=>ORDER.every(k=>(a[k]||null)===(b[k]||null));
 const ext=()=>S.fmt==="png"?".png":".jpg";
 function sync(){
+  if(S.autoName)S.fname=autoName();
   document.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",String((S.sel[b.dataset.k]||"")===b.dataset.v)));
   PRESETS.forEach((p,i)=>$("preset-"+i).setAttribute("aria-pressed",String(same(p.sel,S.sel))));
   $("lay-h").setAttribute("aria-pressed",String(S.layout==="h"));$("lay-v").setAttribute("aria-pressed",String(S.layout==="v"));
@@ -393,7 +446,7 @@ $("transparent").onchange=e=>{S.transparent=e.target.checked;sync()};
 $("dpi").onchange=e=>{S.dpi=+e.target.value;sync()};
 $("scheme").onchange=e=>{S.scheme=e.target.value;sync()};$("lang").onchange=e=>{S.lang=e.target.value;sync()};
 $("caption").onchange=e=>{S.caption=e.target.checked;sync()};
-$("fname").addEventListener("input",e=>{S.fname=e.target.value.replace(/\.(jpe?g|png)$/i,"");save()});
+$("fname").addEventListener("input",e=>{S.fname=e.target.value.replace(/\.(jpe?g|png)$/i,"");S.autoName=!S.fname.trim();save()});
 
 /* ---------- export ---------- */
 /* Als lokale HTML-Datei (kein window.claude): normaler Browser-Download über <a download>.
