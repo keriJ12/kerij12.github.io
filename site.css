@@ -472,7 +472,7 @@ h1,h2,h3,.logo{font-family:var(--display)}
 .m-menu>div{position:absolute;right:0;top:calc(100% + 8px);width:220px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .m-menu>div a{display:flex;align-items:center;min-height:46px;padding:0 14px;border-radius:9px;font-size:16px}
 .m-menu>div a:hover,.m-menu>div a:focus-visible{background:var(--blue-soft)}
-.m-menu>div a:last-child{color:var(--blue);font-weight:600}
+
 @media(max-width:700px){
  .m-menu{display:block}
  .site-header:has(.m-menu) .site-nav{margin-left:auto}.site-header:has(.m-menu) .lang-switch{display:flex;align-items:center;min-height:44px;padding:0 14px}
